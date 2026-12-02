@@ -3,6 +3,10 @@
   "version": 2,
   "sources": [
         {
+            "name": "如意资源",
+            "url": "https://cj.rycjapi.com/api.php/provide/vod"
+        },
+        {
             "name": "量子资源",
             "url": "https://cj.lziapi.com/api.php/provide/vod/"
         },
