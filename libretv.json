@@ -133,6 +133,18 @@
         {
             "name": "西瓜资源",
             "url": "https://caiji.xgzyapi.com/api.php/provide/vod"
+        },
+        {
+            "name": "虎牙资源",
+            "url": "https://www.huyaapi.com/api.php/provide/vod/at/json"
+        },
+        {
+            "name": "金鹰资源",
+            "url": "https://jyzyapi.com/provide/vod/at/xml/"
+        },
+        {
+            "name": "茅台资源",
+            "url": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/"
         }
   ],
   "liveSources": [
