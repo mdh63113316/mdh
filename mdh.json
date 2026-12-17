@@ -1,82 +1,391 @@
 {
-  "sites": [
-    {
-      "key": "suboys",
-      "name": "速播影视",
-      "type": 1,
-      "api": "https://subocj.com/api.php/provide/vod",
-      "playUrl": "https://subojiexi.com/play/?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "huya",
-      "name": "虎牙",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/at/json",
-      "playUrl": "https://huyajx.com/play/?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "ryys1",
-      "name": "如意影视",
-      "type": 0,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml/",
-      "playUrl": "https://ruyiplayer.com?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-     {
-      "key": "mdys",
-      "name": "魔都影视",
-      "type": 1,
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
-      "playUrl": "https://www.modujiexi66.com/?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-     {
-      "key": "jige",
-      "name": "鸡哥",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod",
-      "playUrl": "https://www.ikdmjx.com/?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-     {
-      "key": "jinying",
-      "name": "金鹰",
-      "type": 0,
-      "api": "https://jyzyapi.com/provide/vod/at/xml/",
-      "playUrl": "https://hd.iapijy.com/play?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-     {
-      "key": "maotai",
-      "name": "茅台",
-      "type": 1,
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/",
-      "playUrl": "https://mtjiexi.cc:966/?url=",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    }
-  ]
+    "spider": "",
+    "wallpaper": "https://动态壁纸.饭.eu.org/",
+    "sites": [
+        {
+            "key": "猫眼资源",
+            "name": "猫眼资源",
+            "type": 1,
+            "api": "https://api.maoyanapi.top/api.php/provide/vod",
+            "playUrl": "https://jx.maoyanjx.top/player/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.maoyanzy.com/"
+        },
+        {
+            "key": "天涯影视",
+            "name": "天涯影视",
+            "type": 1,
+            "api": "https://ty.tyyszy5.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://tyyszywjx.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://tyyszy.com/"
+        },
+        {
+            "key": "非凡资源",
+            "name": "非凡资源",
+            "type": 1,
+            "api": "ttp://api.ffzyapi.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://svip.ffzyplay.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.ffzy.tv/"
+        },
+        {
+            "key": "量子资源",
+            "name": "量子资源",
+            "type": 1,
+            "api": "https://lzzyapi.com/api.php/provide/vod/",
+            "playUrl": "https://lziplayer.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.lzzy.tv/"
+        },
+        {
+            "key": "牛牛资源",
+            "name": "牛牛资源",
+            "type": 0,
+            "api": "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/xml",
+            "playUrl": "https://jiexi.niuniuzy.org/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://niuniuzy6.com/"
+        },
+        {
+            "key": "索尼资源",
+            "name": "索尼资源",
+            "type": 1,
+            "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://dxfbk.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://suonizy.cc/"
+        },
+        {
+            "key": "闪电资源",
+            "name": "闪电资源",
+            "type": 1,
+            "api": "https://caiji.shandianzy.vip/api.php/provide/vod/?ac=list",
+            "playUrl": "https://www.shankubf.com/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://shandianzy.com/"
+        },
+        {
+            "key": "无尽资源",
+            "name": "无尽资源",
+            "type": 1,
+            "api": "https://api.wujinapi.me/api.php/provide/vod/?ac=list",
+            "playUrl": "https://jx.xllmcms.com/dplayer/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://wujinzy.com/"
+        },
+        {
+            "key": "OK资源",
+            "name": "OK资源",
+            "type": 1,
+            "api": "https://api.okzyw.net/api.php/provide/vod/?ac=list",
+            "playUrl": "https://jiexi.okzyw.org/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://okzyw.cc/"
+        },
+        {
+            "key": "快车资源",
+            "name": "快车资源",
+            "type": 1,
+            "api": "https://caiji.kuaichezy.top/api.php/provide/vod/?ac=list",
+            "playUrl": "https://jiexi.kuaichezy.info/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://kuaichezy.com/"
+        },
+        {
+            "key": "最大资源",
+            "name": "最大资源",
+            "type": 1,
+            "api": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://jx.zdplay.cc/m3u8Player/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.zuidazy.co"
+        },
+        {
+            "key": "如意资源",
+            "name": "如意资源",
+            "type": 1,
+            "api": "https://cj.rycjapi.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://ruyiplayer.com?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.ryzy.tv/"
+        },
+        {
+            "key": "优质资源",
+            "name": "优质资源",
+            "type": 1,
+            "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+            "playUrl": "https://vip.zykbf.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://hdzyk.com/"
+        },
+        {
+            "key": "魔都资源",
+            "name": "魔都资源",
+            "type": 1,
+            "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://www.modujiexi66.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://moduzy.vip/"
+        },
+        {
+            "key": "鸭鸭资源",
+            "name": "鸭鸭资源",
+            "type": 1,
+            "api": "https://cj.yayazy.net/api.php/provide/vod/?ac=list",
+            "playUrl": "https://jx.yayazy.cc/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://yayazy.net/"
+        },
+        {
+            "key": "豪华资源",
+            "name": "豪华资源",
+            "type": 1,
+            "api": "https://hhzyapi.com/api.php/provide/vod/at/json",
+            "playUrl": "https://hhzyjiexi.com/play/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.haohuazy.com/"
+        },
+        {
+            "key": "人人影视",
+            "name": "人人影视",
+            "type": 1,
+            "api": "http://43.139.196.163:31308/gather/json",
+            "playUrl": "https://jx.lxyy.club/index.php?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.rrys.cc/movielist"
+        },
+        {
+            "key": "电影天堂",
+            "name": "电影天堂",
+            "type": 0,
+            "api": "https://api.dyttcj.com/api.php/provide/vod/at/xml/",
+            "playUrl": "https://vod.dyttjiexi.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://dyttzyw.tv/"
+        },
+        {
+            "key": "红牛资源",
+            "name": "红牛资源",
+            "type": 1,
+            "api": "https://www.hongniuzy2.com/api.php/provide/vod/at/josn/",
+            "playUrl": "https://www.hnjiexi.com/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://hongniuziyuan.com/"
+        },
+        {
+            "key": "极速资源",
+            "name": "极速资源",
+            "type": 1,
+            "api": "https://jszyapi.com/api.php/provide/vod/?ac=videolist",
+            "playUrl": "https://jisuzyjx.com/play/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.jisuzy.com/"
+        },
+        {
+            "key": "新浪资源",
+            "name": "新浪资源",
+            "type": 1,
+            "api": "https://api.xinlangapi.me/xinlangapi.php/provide/vod/josn",
+            "playUrl": "https://xljiexi.com/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.xinlangzy.net/"
+        },
+        {
+            "key": "速播资源",
+            "name": "速播资源",
+            "type": 1,
+            "api": "https://subocj.com/api.php/provide/vod/at/json",
+            "playUrl": "https://subojiexi.com/play/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.subozy.com/"
+        },
+        {
+            "key": "暴风资源",
+            "name": "暴风资源",
+            "type": 1,
+            "api": "https://apibfzy.com/api.php/provide/vod/",
+            "playUrl": "https://vip.vipuuvip.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://bfzy.tv/"
+        },
+        {
+            "key": "爱坤资源",
+            "name": "爱坤资源",
+            "type": 1,
+            "api": "https://ikunzyapi.com/api.php/provide/vod/at/json",
+            "playUrl": "https://www.ikdmjx.com/?url= ",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://ikunzy.cc/"
+        },
+        {
+            "key": "360资源",
+            "name": "360资源",
+            "type": 1,
+            "api": "https://360zyzz.com/api.php/provide/vod/at/json",
+            "playUrl": "https://www.360jiexi.com/player/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.360zyuan.cc/"
+        },
+        {
+            "key": "U酷资源",
+            "name": "U酷资源",
+            "type": 1,
+            "api": "https://api.ukuapi88.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://api.ukubf.com/m3u8/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://ukuzy.com/"
+        },
+        {
+            "key": "樱花资源",
+            "name": "樱花资源",
+            "type": 1,
+            "api": "https://m3u8.apiyhzy.com/api.php/provide/vod/?ac=list",
+            "playUrl": "https://jx.yhzybf.com/player/jx.php?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://yhzy.cc/"
+        },
+        {
+            "key": "好看资源",
+            "name": "好看资源",
+            "type": 1,
+            "api": "https://hkzyw.com/api.php/provide/vod/at/json/",
+            "playUrl": "https://www.iqmbg.com/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://hkzyw.com/"
+        },
+        {
+            "key": "虎牙资源",
+            "name": "虎牙资源",
+            "type": 1,
+            "api": "https://www.huyaapi.com/api.php/provide/vod/at/json",
+            "playUrl": "https://huyajx.com/play/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.huyaapi.com"
+        },
+        {
+            "key": "金鹰资源",
+            "name": "金鹰资源",
+            "type": 0,
+            "api": "https://jyzyapi.com/provide/vod/at/xml/",
+            "playUrl": "https://hd.iapijy.com/play?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://jyzyapi.com/"
+        },
+        {
+            "key": "茅台资源",
+            "name": "茅台资源",
+            "type": 1,
+            "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/",
+            "playUrl": "https://mtjiexi.cc:966/?url=",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://caiji.maotaizy.cc/"
+        }
+    ],
+    "logo": "https://bdcache1-f1.v3mh.com/image/25-12-16/6941612717007.gif",
+    "hosts": [
+        "fiizvfck.top=cmcc.vvvv.ee",
+        "sub.ottiptv.cc=cmcc.vvvv.ee"
+    ],
+    "lives": [
+        {
+            "name": "综合",
+            "type": 0,
+            "url": "http://193.123.86.190:14888/TV/iptv.php",
+            "ua": "bingcha/1.1 (mianfeifenxiang)",
+            "playerType": 2
+        },
+        {
+            "name": "Kimentanm",
+            "type": 0,
+            "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+            "playerType": 2
+        },
+        {
+            "name": "虎牙一起看",
+            "type": 0,
+            "url": "https://sub.ottiptv.cc/huyayqk.m3u",
+            "playerType": 2,
+            "timeout": 10,
+            "ua": "okHttp/Mod-1.5.0.0"
+        },
+        {
+            "name": "斗鱼一起看",
+            "type": 0,
+            "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
+            "playerType": 2,
+            "timeout": 10,
+            "ua": "okHttp/Mod-1.5.0.0"
+        },
+        {
+            "name": "YY轮播",
+            "type": 0,
+            "url": "https://sub.ottiptv.cc/yylunbo.m3u",
+            "playerType": 2,
+            "timeout": 10,
+            "ua": "okHttp/Mod-1.5.0.0"
+        }
+    ]
 }
-
-
-
-
-
-
-
-
