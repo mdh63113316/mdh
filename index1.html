@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVBox 接口配置编辑器 · 可视化生成 / 校验 / 模板 / 资源库</title>
+<style>
+/* ========== 基础 ========== */
+*{box-sizing:border-box}
+:root{
+  --bg:#080c12; --bg2:#0c131c; --panel:#111a25; --panel2:#16212e; --panel3:#1b2836;
+  --line:#243345; --line2:#2e4157; --txt:#e9f0f8; --mut:#8ba0b8; --dim:#61748a;
+  --acc:#38e0a4; --acc2:#4aa8ff; --warn:#ffb02e; --err:#ff5f6d; --info:#63b3ff;
+  --r:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Cascadia Mono","Courier New",monospace;
+}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(1200px 600px at 12% -10%,rgba(56,224,164,.10),transparent 60%),
+    radial-gradient(1000px 500px at 92% 0%,rgba(74,168,255,.10),transparent 60%),
+    var(--bg);
+  color:var(--txt); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#26374a;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#33495f;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ========== 顶栏 ========== */
+header.top{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  padding:12px 20px; border-bottom:1px solid var(--line);
+  background:rgba(9,14,20,.86); backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:230px}
+.logo{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#04140f;font-weight:800;font-size:13px;letter-spacing:.5px;
+  box-shadow:0 6px 18px rgba(56,224,164,.25);
+}
+.brand h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.2px}
+.brand p{margin:0;font-size:11.5px;color:var(--dim)}
+nav.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+nav.tabs button{
+  border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:9px;font-size:13px;
+  transition:.18s;white-space:nowrap
+}
+nav.tabs button:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+nav.tabs button.on{background:linear-gradient(135deg,rgba(56,224,164,.18),rgba(74,168,255,.16));color:#fff;box-shadow:inset 0 0 0 1px rgba(56,224,164,.35)}
+.top .actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.stat{font-size:11.5px;color:var(--mut);font-family:var(--mono);white-space:nowrap}
+.btn{
+  border:1px solid var(--line2);background:var(--panel2);padding:8px 14px;border-radius:10px;
+  font-size:13px;transition:.16s;white-space:nowrap
+}
+.btn:hover{border-color:#3d5975;background:var(--panel3);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),#2fc5ff);color:#04140f;border:0;font-weight:700}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.danger{color:#ffc2c7;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.1)}
+.btn.warn{color:#ffe0ae;border-color:rgba(255,176,46,.4);background:rgba(255,176,46,.1)}
+
+/* ========== 主区 ========== */
+main{padding:18px 20px 60px;max-width:1680px;margin:0 auto}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ========== 分组条 ========== */
+.groupbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{
+  border:0;background:transparent;color:var(--mut);padding:7px 14px;border-radius:9px;font-size:13px;display:flex;align-items:center;gap:7px
+}
+.seg button b{
+  font-size:10.5px;font-family:var(--mono);background:rgba(255,255,255,.08);color:var(--mut);
+  padding:1px 6px;border-radius:20px;font-weight:600
+}
+.seg button.on{background:rgba(56,224,164,.14);color:#d9fff2;box-shadow:inset 0 0 0 1px rgba(56,224,164,.3)}
+.seg button.on b{background:rgba(56,224,164,.22);color:#b8ffe8}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+input[type=text],input[type=url],input[type=number],select,textarea{
+  background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:8px 11px;outline:none;transition:.16s;width:100%
+}
+input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,select:focus,textarea:focus{
+  border-color:rgba(56,224,164,.55);box-shadow:0 0 0 3px rgba(56,224,164,.10)
+}
+.tools input[type=text]{width:240px}
+.tools select{width:auto;min-width:130px}
+
+/* ========== 面板 / 表格 ========== */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-head{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)
+}
+.panel-head h3{margin:0;font-size:13.5px;font-weight:600;letter-spacing:.3px}
+.panel-head .sub{color:var(--dim);font-size:11.5px;font-family:var(--mono)}
+.panel-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tablewrap{max-height:calc(100vh - 265px);overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--panel3);color:var(--mut);font-weight:600;
+  font-size:11.5px;letter-spacing:.4px;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(36,51,69,.55);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .14s}
+tbody tr:hover{background:rgba(74,168,255,.055)}
+tbody tr.sel{background:rgba(56,224,164,.09)}
+tbody tr.drag-over{box-shadow:inset 0 2px 0 var(--acc)}
+td.mono,.mono{font-family:var(--mono);font-size:12px}
+td.api{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a9c6e6}
+.center{text-align:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1.5px 7px;border-radius:6px;border:1px solid}
+.t1{color:#8fe3c4;border-color:rgba(56,224,164,.35);background:rgba(56,224,164,.10)}
+.t0{color:#ffd79a;border-color:rgba(255,176,46,.35);background:rgba(255,176,46,.10)}
+.t3{color:#a7c8ff;border-color:rgba(74,168,255,.35);background:rgba(74,168,255,.10)}
+.t4{color:#d9b8ff;border-color:rgba(190,130,255,.35);background:rgba(190,130,255,.10)}
+.pill{
+  border:1px solid var(--line2);background:transparent;color:var(--dim);
+  min-width:44px;padding:2px 8px;border-radius:20px;font-size:11px;transition:.14s
+}
+.pill.on{color:#c8ffec;border-color:rgba(56,224,164,.45);background:rgba(56,224,164,.14)}
+.pill:hover{border-color:#3d5975}
+.ops{display:flex;gap:4px;justify-content:flex-end}
+.ops button{
+  border:1px solid var(--line);background:transparent;color:var(--dim);width:26px;height:26px;
+  border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1
+}
+.ops button:hover{color:var(--txt);border-color:#3d5975;background:var(--panel3)}
+.ops button.d:hover{color:#ffc2c7;border-color:rgba(255,95,109,.5);background:rgba(255,95,109,.12)}
+.empty{padding:52px 20px;text-align:center;color:var(--dim)}
+.empty .big{font-size:15px;color:var(--mut);margin-bottom:6px}
+.empty code{font-family:var(--mono);background:var(--panel2);padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+.panel-foot{padding:10px 16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;display:flex;gap:16px;flex-wrap:wrap;background:rgba(0,0,0,.16)}
+.panel-foot kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:var(--mut)}
+.batchbar{
+  display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(74,168,255,.08);
+  border-bottom:1px solid var(--line);font-size:12.5px;flex-wrap:wrap
+}
+.batchbar .n{font-family:var(--mono);color:#bcd9ff}
+
+/* ========== 全局设置 ========== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+.gcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.gcard h4{margin:0 0 10px;font-size:12.5px;color:var(--mut);font-weight:600;letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+.gcard h4 .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.fld{display:block;margin-bottom:11px}
+.fld:last-child{margin-bottom:0}
+.fld .lb{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);margin-bottom:5px;font-family:var(--mono)}
+.fld .lb i{
+  font-style:normal;width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:grid;place-items:center;font-size:9px;color:var(--dim);cursor:help
+}
+textarea.code{
+  font-family:var(--mono);font-size:12px;line-height:1.6;min-height:86px;resize:vertical;
+  background:#0a1119;border-color:var(--line2);tab-size:2
+}
+.hintline{font-size:11px;color:var(--dim);margin-top:4px}
+.ok{color:var(--acc)} .bad{color:var(--err)}
+textarea.bad{border-color:rgba(255,95,109,.6)!important;box-shadow:0 0 0 3px rgba(255,95,109,.08)}
+
+/* ========== 抽屉 ========== */
+.drawer{
+  position:fixed;top:0;right:0;height:100vh;width:460px;max-width:96vw;z-index:80;
+  background:linear-gradient(180deg,#101a25,#0b131c);border-left:1px solid var(--line2);
+  box-shadow:-24px 0 60px rgba(0,0,0,.55);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1)
+}
+.drawer.open{transform:none}
+.drawer .dh{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{margin:0;font-size:14px;font-weight:600}
+.drawer .dh .tag{margin-left:2px}
+.drawer .dh .x{margin-left:auto;background:transparent;border:0;color:var(--dim);font-size:20px;line-height:1;padding:2px 6px;border-radius:8px}
+.drawer .dh .x:hover{color:#fff;background:rgba(255,255,255,.07)}
+.drawer .db{flex:1;overflow:auto;padding:16px 18px}
+.drawer .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:rgba(0,0,0,.2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.switches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.sw{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px;cursor:pointer}
+.sw input{appearance:none;width:30px;height:17px;border-radius:20px;background:#2a3b4d;position:relative;transition:.2s;outline:none;flex:none;margin:0;cursor:pointer}
+.sw input:checked{background:rgba(56,224,164,.75)}
+.sw input::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#e9f0f8;transition:.2s}
+.sw input:checked::after{transform:translateX(13px);background:#04140f}
+.sw span{color:var(--mut)}
+details.adv{margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+details.adv summary{padding:9px 12px;font-size:12px;color:var(--mut);cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:'▸';color:var(--acc)}
+details.adv[open] summary::before{content:'▾'}
+details.adv .inner{padding:0 12px 12px}
+
+/* ========== 校验 ========== */
+.valpanel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-bottom:12px;overflow:hidden}
+.valpanel .vh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+.valpanel .vh .b{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:20px}
+.vlist{max-height:290px;overflow:auto}
+.vi{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(36,51,69,.5);font-size:12.5px;align-items:flex-start}
+.vi:last-child{border-bottom:0}
+.vi .sv{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:5px;flex:none;margin-top:2px;font-weight:600}
+.sv.error{background:rgba(255,95,109,.16);color:#ff9aa3}
+.sv.warn{background:rgba(255,176,46,.16);color:#ffcf87}
+.sv.info{background:rgba(99,179,255,.14);color:#a5d3ff}
+.sv.ok{background:rgba(56,224,164,.14);color:#9bf3d3}
+.vi .jump{margin-left:auto;color:var(--acc2);font-size:11.5px;background:transparent;border:0;padding:0 2px;flex:none}
+.vi .jump:hover{text-decoration:underline}
+
+/* ========== 源码视图 ========== */
+.srcbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.srcbar .sp{flex:1}
+.editor-wrap{
+  position:relative;background:#070d14;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;
+  display:grid;grid-template-columns:52px 1fr;height:calc(100vh - 250px);min-height:380px
+}
+.gutter{
+  background:#0a121b;border-right:1px solid var(--line);overflow:hidden;
+  font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#3f5570;text-align:right;padding:12px 8px 12px 0;
+  user-select:none
+}
+.gutter div{height:19.375px}
+.codewrap{position:relative;overflow:auto}
+.codewrap pre,.codewrap textarea{
+  margin:0;padding:12px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.55;
+  white-space:pre;tab-size:2;border:0;width:max-content;min-width:100%;
+  letter-spacing:0
+}
+.codewrap pre{position:absolute;inset:0;pointer-events:none;color:#cfe1f5}
+.codewrap textarea{
+  position:relative;background:transparent;color:transparent;caret-color:#38e0a4;resize:none;
+  height:100%;overflow:hidden;outline:none;min-height:100%
+}
+.codewrap textarea::selection{background:rgba(74,168,255,.3)}
+.t-key{color:#7fd4ff}
+.t-str{color:#a8e6a3}
+.t-num{color:#ffc978}
+.t-bool{color:#d6a6ff}
+.t-null{color:#8ba0b8}
+.srcerr{
+  margin-top:10px;border:1px solid rgba(255,95,109,.4);background:rgba(255,95,109,.08);
+  color:#ffc2c7;padding:10px 13px;border-radius:10px;font-family:var(--mono);font-size:12px;display:none
+}
+.srcerr.on{display:block}
+
+/* ========== 模板 ========== */
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.tpl{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:9px;transition:.18s;position:relative;overflow:hidden
+}
+.tpl:hover{border-color:rgba(56,224,164,.4);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.tpl h4{margin:0;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tpl h4 em{font-style:normal;font-size:10.5px;font-family:var(--mono);color:#04140f;background:var(--acc);padding:1px 6px;border-radius:5px}
+.tpl p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.65;flex:1}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:10.5px;font-family:var(--mono);color:var(--mut);border:1px solid var(--line2);border-radius:6px;padding:1.5px 7px}
+.tpl .bf{display:flex;gap:8px;margin-top:2px}
+.tpl .bf .btn{flex:1;text-align:center;padding:7px 10px;font-size:12.5px}
+
+/* ========== 资源 ========== */
+.sec-title{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.sec-title h2{font-size:14.5px;margin:0;font-weight:700;letter-spacing:.3px}
+.sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.sec-title .cnt{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+.res:hover{border-color:var(--line2);background:var(--panel2)}
+.res .rt{display:flex;align-items:center;gap:8px}
+.res .rt b{font-size:13.5px;font-weight:650}
+.res .rt .bd{font-size:10px;font-family:var(--mono);padding:1px 6px;border-radius:5px;border:1px solid}
+.bd.a{color:#9bf3d3;border-color:rgba(56,224,164,.35);background:rgba(56,224,164,.1)}
+.bd.b{color:#a5d3ff;border-color:rgba(74,168,255,.35);background:rgba(74,168,255,.1)}
+.bd.c{color:#ffcf87;border-color:rgba(255,176,46,.35);background:rgba(255,176,46,.1)}
+.res .url{font-family:var(--mono);font-size:11px;color:#7e98b3;word-break:break-all;line-height:1.5}
+.res .ds{font-size:12px;color:var(--mut);line-height:1.6}
+.res .ra{display:flex;gap:6px;margin-top:2px}
+.res .ra button{font-size:11.5px;padding:4px 9px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--mut)}
+.res .ra button:hover{color:var(--txt);border-color:#3d5975;background:var(--panel3)}
+.notice{
+  border:1px solid rgba(255,176,46,.28);background:rgba(255,176,46,.07);color:#f3d9ad;
+  padding:11px 14px;border-radius:10px;font-size:12.3px;line-height:1.7;margin:10px 0 4px
+}
+
+/* ========== 手册 ========== */
+.docblock{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.docblock>summary{
+  padding:13px 16px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:650;display:flex;align-items:center;gap:10px
+}
+.docblock>summary::-webkit-details-marker{display:none}
+.docblock>summary::before{content:'▸';color:var(--acc);font-size:12px}
+.docblock[open]>summary::before{content:'▾'}
+.docblock>summary .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-left:auto}
+.docblock .body{padding:0 16px 16px}
+table.doc{font-size:12.3px}
+table.doc th{background:transparent;border-bottom:1px solid var(--line2);position:static;padding:7px 10px}
+table.doc td{padding:7px 10px;border-bottom:1px solid rgba(36,51,69,.5);cursor:default;vertical-align:top}
+table.doc tr:hover{background:transparent}
+table.doc td:first-child{font-family:var(--mono);color:#7fd4ff;white-space:nowrap}
+table.doc td:nth-child(2){font-family:var(--mono);color:var(--dim);white-space:nowrap;font-size:11px}
+table.doc td:nth-child(4){font-family:var(--mono);font-size:11px;color:#9fb6cc;word-break:break-all}
+.faq{border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;background:var(--panel2)}
+.faq b{display:block;font-size:12.8px;margin-bottom:5px;color:#d8e8f7}
+.faq p{margin:0;font-size:12.3px;color:var(--mut);line-height:1.75}
+
+/* ========== 弹窗 ========== */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .mask{position:absolute;inset:0;background:rgba(3,7,11,.72);backdrop-filter:blur(4px)}
+.dialog{
+  position:relative;background:linear-gradient(180deg,#111c27,#0c141d);border:1px solid var(--line2);
+  border-radius:16px;width:min(720px,96vw);max-height:88vh;display:flex;flex-direction:column;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .2s ease
+}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
+.dialog .mh{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.dialog .mh h3{margin:0;font-size:14.5px}
+.dialog .mh .x{margin-left:auto;background:transparent;border:0;color:var(--dim);font-size:20px;padding:0 6px;border-radius:8px}
+.dialog .mh .x:hover{color:#fff;background:rgba(255,255,255,.07)}
+.dialog .mb{padding:16px 18px;overflow:auto}
+.dialog .mf{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.tabsmini{display:flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px;width:fit-content}
+.tabsmini button{border:0;background:transparent;color:var(--mut);padding:6px 12px;border-radius:7px;font-size:12.5px}
+.tabsmini button.on{background:rgba(56,224,164,.15);color:#c8ffec}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.radio label{
+  display:flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);
+  padding:8px 12px;border-radius:9px;font-size:12.5px;cursor:pointer
+}
+.radio label:has(input:checked){border-color:rgba(56,224,164,.5);background:rgba(56,224,164,.1)}
+.radio input{accent-color:#38e0a4;margin:0}
+.mono-box{font-family:var(--mono);font-size:12px;background:#070d14;border:1px solid var(--line2);border-radius:10px;padding:12px;max-height:300px;overflow:auto;white-space:pre;color:#cfe1f5}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{
+  text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 13px;transition:.16s
+}
+.pick:hover{border-color:rgba(56,224,164,.45);background:var(--panel3);transform:translateY(-1px)}
+.pick b{display:block;font-size:13px;margin-bottom:3px}
+.pick span{display:block;font-size:11.5px;color:var(--mut);line-height:1.55}
+.fileline{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--mut)}
+input[type=file]{font-size:12px;color:var(--mut)}
+
+/* ========== Toast ========== */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:200;
+  background:#12202c;border:1px solid var(--line2);border-radius:11px;padding:10px 18px;font-size:13px;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.24s;max-width:80vw
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:rgba(56,224,164,.5);color:#c8ffec}
+.toast.err{border-color:rgba(255,95,109,.5);color:#ffc2c7}
+.toast.warn{border-color:rgba(255,176,46,.5);color:#ffe0ae}
+
+@media(max-width:920px){
+  .grid2{grid-template-columns:1fr}
+  .tools input[type=text]{width:100%}
+  .top{gap:10px;padding:10px 14px}
+  .top .actions{margin-left:0;width:100%;justify-content:flex-end;gap:6px}
+  nav.tabs{order:4;width:100%;overflow-x:auto}
+  .brand{min-width:0;flex:1}
+  .picker{grid-template-columns:1fr}
+  .row2,.row3{grid-template-columns:1fr}
+  main{padding:14px 12px 50px}
+  .seg{overflow-x:auto;max-width:100%}
+  .seg button{padding:7px 11px;white-space:nowrap}
+  .tools{width:100%;margin-left:0}
+  .tools .btn{flex:1}
+  .tablewrap{max-height:none}
+  .drawer{width:100vw;max-width:100vw}
+}
+@media(max-width:640px){
+  .stat{display:none}
+  .brand h1{font-size:14px}
+  .brand p{display:none}
+  table th:nth-child(7),table td:nth-child(7),
+  table th:nth-child(8),table td:nth-child(8){display:none}
+  .ops button{width:24px;height:24px}
+  .batchbar{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">TV</div>
+    <div>
+      <h1>TVBox 接口配置编辑器</h1>
+      <p>可视化生成 · 结构校验 · 模板库 · 资源导航</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="editor" class="on">编辑器</button>
+    <button data-view="source">源码</button>
+    <button data-view="tpl">模板</button>
+    <button data-view="res">资源</button>
+    <button data-view="doc">手册</button>
+  </nav>
+  <div class="actions">
+    <span class="stat" id="stat">—</span>
+    <button class="btn ghost" id="btnNew" title="清空并新建">新建</button>
+    <button class="btn" id="btnImport">导入</button>
+    <button class="btn primary" id="btnExport">导出配置</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 视图：编辑器 ===== -->
+  <section class="view on" id="view-editor">
+    <div class="groupbar">
+      <div class="seg" id="groupSeg">
+        <button data-g="sites" class="on">站点 <b id="cSites">0</b></button>
+        <button data-g="parses">解析 <b id="cParses">0</b></button>
+        <button data-g="lives">直播 <b id="cLives">0</b></button>
+        <button data-g="global">全局与高级</button>
+      </div>
+      <div class="tools">
+        <input type="text" id="search" placeholder="搜索 key / 名称 / 接口地址…">
+        <select id="typeFilter">
+          <option value="">全部类型</option>
+          <option value="1">type 1 · CMS/JSON</option>
+          <option value="0">type 0 · XML</option>
+          <option value="3">type 3 · jar/drpy</option>
+          <option value="4">type 4 · 远程爬虫</option>
+        </select>
+        <button class="btn" id="btnAdd">+ 新增</button>
+        <button class="btn warn ghost" id="btnValidate">校验</button>
+      </div>
+    </div>
+
+    <div class="valpanel" id="valPanel" hidden>
+      <div class="vh">
+        <b>配置体检</b>
+        <span class="b" id="valSum">—</span>
+        <span style="color:var(--dim);font-size:11.5px">点击「定位」可跳到对应条目</span>
+        <button class="btn sm ghost" style="margin-left:auto" id="valClose">收起</button>
+      </div>
+      <div class="vlist" id="valList"></div>
+    </div>
+
+    <div class="panel" id="tablePanel"></div>
+
+    <div id="globalPanel" hidden></div>
+  </section>
+
+  <!-- ===== 视图：源码 ===== -->
+  <section class="view" id="view-source">
+    <div class="srcbar">
+      <button class="btn" id="srcRefresh">从当前配置刷新</button>
+      <button class="btn primary" id="srcApply">应用到配置</button>
+      <button class="btn ghost" id="srcFormat">格式化</button>
+      <button class="btn ghost" id="srcMin">压缩</button>
+      <button class="btn ghost" id="srcCopy">复制 JSON</button>
+      <span class="sp"></span>
+      <span class="stat" id="srcStat">—</span>
+    </div>
+    <div class="editor-wrap">
+      <div class="gutter" id="gutter"></div>
+      <div class="codewrap" id="codewrap">
+        <pre id="hl" aria-hidden="true"></pre>
+        <textarea id="srcTA" spellcheck="false" wrap="off" placeholder="在此粘贴或编辑 JSON 配置…"></textarea>
+      </div>
+    </div>
+    <div class="srcerr" id="srcErr"></div>
+  </section>
+
+  <!-- ===== 视图：模板 ===== -->
+  <section class="view" id="view-tpl">
+    <div class="notice">
+      模板中的域名与令牌均为 <b>占位符</b>（example.com），请替换成自己的接口；直接加载会覆盖当前编辑内容，加载前会先做一次快照，可用 <b>Ctrl+Z</b> 撤销。
+    </div>
+    <div class="tplgrid" id="tplGrid" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ===== 视图：资源 ===== -->
+  <section class="view" id="view-res">
+    <div class="notice">
+      下方是整理好的常用资源。开源项目与规范文档建议优先阅读；最后一组接口地址由第三方社区维护，<b>不保证长期可用</b>，仅供学习与互通性测试，请遵守所在地法律法规并支持正版内容。所有地址都可以一键复制。
+    </div>
+    <div id="resWrap"></div>
+  </section>
+
+  <!-- ===== 视图：手册 ===== -->
+  <section class="view" id="view-doc">
+    <div id="docWrap"></div>
+  </section>
+</main>
+
+<!-- 抽屉 -->
+<aside class="drawer" id="drawer">
+  <div class="dh">
+    <h3 id="drTitle">编辑</h3>
+    <span class="tag t3" id="drTag" hidden></span>
+    <button class="x" id="drClose" title="关闭 (Esc)">×</button>
+  </div>
+  <div class="db" id="drBody"></div>
+  <div class="df" id="drFoot"></div>
+</aside>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="mask" data-close="1"></div>
+  <div class="dialog" id="dialog"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================================================================
+   0. 工具
+   ================================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LSKEY = 'tvbox_editor_v2';
+
+function toast(msg, type = '', ms = 2200) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast on ' + type;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'toast ' + type; }, ms);
+}
+function copyText(t) {
+  const done = () => toast('已复制到剪贴板', 'ok');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(t).then(done).catch(() => fallbackCopy(t, done));
+  } else fallbackCopy(t, done);
+}
+function fallbackCopy(t, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch (e) { toast('复制失败，请手动选择', 'err'); }
+  ta.remove();
+}
+function download(name, content, mime = 'application/json') {
+  const blob = new Blob([content], { type: mime + ';charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+}
+function b64decode(s) {
+  s = String(s).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function tryParseJSON(t) { try { return { ok: true, data: JSON.parse(t) }; } catch (e) { return { ok: false, err: e }; } }
+
+/* =================================================================
+   1. 数据模型
+   ================================================================= */
+const KNOWN_KEYS = ['spider', 'spiderJvm', 'wallpaper', 'logo', 'sites', 'parses', 'lives', 'flags', 'rules', 'ads', 'hosts', 'doh', 'headers', 'proxy', 'urls'];
+const ARRAY_KEYS = ['sites', 'parses', 'lives', 'flags', 'rules', 'ads', 'hosts', 'doh', 'headers', 'proxy', 'urls'];
+
+function blankCfg() {
+  return { spider: '', wallpaper: '', logo: '', sites: [], parses: [], lives: [], flags: [], rules: [], ads: [], hosts: [], doh: [], headers: [], proxy: [], urls: [], _extra: {} };
+}
+function normalize(raw) {
+  const c = blankCfg();
+  const extra = {};
+  Object.keys(raw || {}).forEach(k => {
+    if (KNOWN_KEYS.indexOf(k) > -1) c[k] = raw[k]; else extra[k] = raw[k];
+  });
+  ARRAY_KEYS.forEach(k => { if (!Array.isArray(c[k])) c[k] = []; });
+  c.sites = c.sites.filter(s => s && typeof s === 'object');
+  c.parses = c.parses.filter(s => s && typeof s === 'object');
+  c.lives = c.lives.filter(s => s && typeof s === 'object');
+  ['spider', 'wallpaper', 'logo'].forEach(k => { if (typeof c[k] !== 'string') c[k] = c[k] == null ? '' : String(c[k]); });
+  c._extra = extra;
+  return c;
+}
+function buildConfig() {
+  const c = state.cfg, out = {};
+  if (c.spider) out.spider = c.spider;
+  if (c.spiderJvm) out.spiderJvm = c.spiderJvm;
+  if (c.wallpaper) out.wallpaper = c.wallpaper;
+  if (c.logo) out.logo = c.logo;
+  out.sites = clone(c.sites);
+  out.parses = clone(c.parses);
+  if (c.lives.length) out.lives = clone(c.lives);
+  ['flags', 'rules', 'ads', 'hosts', 'doh', 'headers', 'proxy', 'urls'].forEach(k => { if (c[k] && c[k].length) out[k] = clone(c[k]); });
+  Object.assign(out, c._extra || {});
+  return out;
+}
+
+const state = {
+  view: 'editor',
+  group: 'sites',
+  cfg: blankCfg(),
+  sel: { g: 'sites', idx: -1 },
+  q: '',
+  typeFilter: '',
+  checked: new Set(),
+  srcDirty: false,
+  history: [],
+  future: [],
+  dragFrom: -1,
+  tpl: ''
+};
+
+/* 历史快照 */
+function snap() {
+  state.history.push(JSON.stringify(state.cfg));
+  if (state.history.length > 60) state.history.shift();
+  state.future.length = 0;
+}
+function undo() {
+  if (!state.history.length) return toast('没有可撤销的操作', 'warn');
+  state.future.push(JSON.stringify(state.cfg));
+  state.cfg = normalize(JSON.parse(state.history.pop()));
+  state.sel.idx = -1; closeDrawer(); renderAll(); toast('已撤销', 'ok', 1200);
+}
+function redo() {
+  if (!state.future.length) return toast('没有可重做的操作', 'warn');
+  state.history.push(JSON.stringify(state.cfg));
+  state.cfg = normalize(JSON.parse(state.future.pop()));
+  state.sel.idx = -1; closeDrawer(); renderAll(); toast('已重做', 'ok', 1200);
+}
+
+/* 自动保存 */
+let saveTimer = null;
+function autosave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(LSKEY, JSON.stringify({ cfg: buildConfig(), group: state.group, tpl: state.tpl, at: Date.now() })); } catch (e) { }
+  }, 400);
+}
+
+/* =================================================================
+   2. 模板
+   ================================================================= */
+const TEMPLATES = [
+  {
+    id: 'min', name: '最小可用单仓', badge: '入门',
+    desc: '一个 CMS 直连站 + 一个 jar 站 + 一个 JS(drpy) 站，附一条解析与一条直播，跑通格式最快。',
+    chips: ['3 站点', '1 解析', '1 直播', 'spider'],
+    cfg: {
+      spider: 'https://example.com/spider.jar;md5;0123456789abcdef0123456789abcdef',
+      wallpaper: 'https://example.com/api/bing?format=json',
+      logo: '',
+      sites: [
+        { key: 'demo_cms', name: '示例 · CMS直连', type: 1, api: 'https://example.com/api.php/provide/vod', searchable: 1, quickSearch: 1, filterable: 1, categories: ['电影', '电视剧', '综艺', '动漫'] },
+        { key: 'demo_jar', name: '示例 · JAR站', type: 3, api: 'csp_Demo', ext: 'demo', playerType: 1, searchable: 1, quickSearch: 1, filterable: 0 },
+        { key: 'demo_js', name: '示例 · JS站', type: 3, api: 'https://example.com/js/demo.js', ext: './json/demo.json', searchable: 1, quickSearch: 1 }
+      ],
+      parses: [
+        { name: '聚合解析', type: 1, url: 'https://example.com/parse/?url=', ext: { flag: ['qq', 'qiyi', 'youku'] } }
+      ],
+      lives: [
+        { name: '示例直播', type: 0, url: 'https://example.com/live.m3u', epg: 'https://example.com/epg.xml.gz', logo: 'https://example.com/logo/{name}.png', ua: 'okhttp/3.8.1', playerType: 2 }
+      ]
+    }
+  },
+  {
+    id: 'full', name: '完整规范示例', badge: '推荐',
+    desc: '包含顶层全部常用字段：rules 广告分片过滤、ads 域名屏蔽、hosts、doh、headers、proxy，适合做团队模板基线。',
+    chips: ['全字段', 'rules/ads', 'doh', 'headers'],
+    cfg: {
+      spider: 'https://example.com/spider.jar;md5;0123456789abcdef0123456789abcdef',
+      spiderJvm: 'https://example.com/spider-class.jar',
+      wallpaper: 'https://example.com/api/bing?format=json',
+      logo: 'https://example.com/logo.png',
+      sites: [
+        { key: 'cms_main', name: '主站 · CMS', type: 1, api: 'https://example.com/api.php/provide/vod', searchable: 1, quickSearch: 1, filterable: 1, timeout: 20, categories: ['电影', '连续剧', '综艺', '动漫', '纪录片'] },
+        { key: 'jar_main', name: '主站 · JAR', type: 3, api: 'csp_Main', ext: '', jar: '', playerType: 1, searchable: 1, quickSearch: 1, filterable: 1, changeable: 1, hide: 0 },
+        { key: 'xml_legacy', name: '老站 · XML', type: 0, api: 'https://example.com/api.php/provide/vod/at/xml/', searchable: 1, quickSearch: 0, filterable: 0 }
+      ],
+      parses: [
+        { name: 'Web嗅探', type: 0, url: '', ext: { flag: ['mgtv'] } },
+        { name: 'JSON解析', type: 1, url: 'https://example.com/parse/?url=', header: { 'User-Agent': 'okhttp/3.8.1' } },
+        { name: 'JAR解析', type: 3, url: 'Demo', ext: { flag: ['qq', 'qiyi', 'youku', 'bilibili'] } }
+      ],
+      lives: [
+        { name: '央视+卫视', type: 0, url: 'https://example.com/live/iptv.m3u', epg: 'https://example.com/epg.xml.gz', logo: 'https://example.com/logo/{name}.png', ua: 'okhttp/3.15', timeout: 10, playerType: 2 },
+        { name: 'JAR直播', type: 3, api: 'csp_Live', url: 'Live' }
+      ],
+      flags: ['电影', '电视剧', '综艺', '动漫', '纪录片', '体育'],
+      rules: [
+        { name: '去除广告分片', hosts: ['example-cdn'], regex: ['#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6.666667,[\\s\\S]*?#EXT-X-DISCONTINUITY'] }
+      ],
+      ads: ['static-ad.example.com', 'ads.example.net'],
+      hosts: ['hls.example.com=hls.example.com.cdn.example.net'],
+      doh: [{ name: '腾讯', url: 'https://doh.pub/dns-query', ips: ['1.12.12.12', '120.53.53.53'] }],
+      headers: [{ 'User-Agent': 'okHttp/Mod-1.5.0.0' }],
+      proxy: ['raw.githubusercontent.com', '.*nivod.*']
+    }
+  },
+  {
+    id: 'multi', name: '多仓索引', badge: '多仓',
+    desc: '配置里只放 urls 数组（对象或裸字符串都认），客户端会列出仓列表供切换。导入时只取第一个仓。',
+    chips: ['urls', '多仓', '聚合'],
+    cfg: {
+      urls: [
+        { url: 'https://example.com/repo/a/config.json', name: '仓 A · 综合' },
+        { url: 'https://example.com/repo/b/config.json', name: '仓 B · 少儿' },
+        'https://example.com/repo/c/config.json'
+      ]
+    }
+  },
+  {
+    id: 'live', name: '直播专版', badge: '直播',
+    desc: '多条直播源 + EPG + 台标占位 + spider 直播类，适合只做电视直播的场景。',
+    chips: ['lives', 'EPG', '台标'],
+    cfg: {
+      spider: 'https://example.com/spider.jar;md5;0123456789abcdef0123456789abcdef',
+      sites: [
+        { key: 'live_gate', name: '直播入口', type: 3, api: 'csp_Live', ext: '' }
+      ],
+      parses: [{ name: 'JSON解析', type: 1, url: 'https://example.com/parse/?url=' }],
+      lives: [
+        { name: 'IPTV 主源', type: 0, url: 'https://example.com/live/main.m3u', epg: 'https://example.com/epg.xml.gz', logo: 'https://example.com/logo/{name}.png', ua: 'okhttp/3.15', timeout: 10, playerType: 2 },
+        { name: '备用 TXT 源', type: 0, url: 'https://example.com/live/backup.txt', epg: 'https://example.com/epg.xml.gz', ua: 'okhttp/3.15', playerType: 1 },
+        { name: 'JAR 直播', type: 3, api: 'csp_Live', url: 'Live', playerType: 2 }
+      ]
+    }
+  },
+  {
+    id: 'drpy', name: 'drpy 脚本仓', badge: 'JS源',
+    desc: '全部站点基于 .js 脚本（drpy / hippy 生态），ext 指向脚本内的配置 json，适合自己写源的人。',
+    chips: ['drpy', '.js', 'ext'],
+    cfg: {
+      spider: 'https://example.com/spider.jar;md5;0123456789abcdef0123456789abcdef',
+      sites: [
+        { key: 'js_demo1', name: 'JS源一', type: 3, api: 'https://example.com/js/source1.js', ext: './json/source1.json', searchable: 1, quickSearch: 1, filterable: 1 },
+        { key: 'js_demo2', name: 'JS源二', type: 3, api: 'https://example.com/js/source2.js?v=3', ext: './json/source2.json', searchable: 1, quickSearch: 1, filterable: 0 }
+      ],
+      parses: [{ name: 'JSON解析', type: 1, url: 'https://example.com/parse/?url=' }]
+    }
+  },
+  {
+    id: 'empty', name: '空白配置', badge: '空白',
+    desc: '只保留空的 sites / parses 骨架，从零开始手工搭建。',
+    chips: ['空'],
+    cfg: { spider: '', sites: [], parses: [] }
+  }
+];
+
+/* =================================================================
+   3. 资源库
+   ================================================================= */
+const RESOURCES = [
+  {
+    title: '开源客户端与爬虫', note: '长期维护、可查源码，遇到兼容问题先看这里',
+    items: [
+      { name: 'Fongmi / TV', url: 'https://github.com/Fongmi/TV', tag: '客户端', cls: 'a', desc: '目前最活跃的 TVBox 分支（手机 + 电视），多仓、drpy、JS 源支持完善，本编辑器字段以它为主要参照。' },
+      { name: 'TVBoxOSC', url: 'https://github.com/o0HalfLife0o/TVBoxOSC', tag: '客户端', cls: 'a', desc: '原版 TVBox（CatVod 内核）的持续构建版本，字段规范最“正统”。' },
+      { name: 'CatVodSpider', url: 'https://github.com/FongMi/CatVodSpider', tag: '爬虫', cls: 'a', desc: '官方爬虫示例仓库，含可直接参考的 json/config.json 配置骨架与 csp_ 类命名规则。' },
+      { name: 'dr_py', url: 'https://github.com/hjdhnx/dr_py', tag: 'JS 框架', cls: 'a', desc: 'drpy 脚本框架，写 .js 源必读，含大量可运行示例与 ext 配置写法。' },
+      { name: 'PyramidStore', url: 'https://github.com/lm317379829/PyramidStore', tag: '源合集', cls: 'b', desc: '常见的 py / js 源合集仓库，适合学习站点字段与 ext 参数的组织方式。' }
+    ]
+  },
+  {
+    title: '格式规范与文档', note: '改字段前对照一遍，能避开绝大多数“导入失败”',
+    items: [
+      { name: '源包与配置格式（猫窝 Meow）', url: 'https://upchr.github.io/meow/ecosystem/source-format.html', tag: '规范', cls: 'b', desc: '目前最完整的中文版字段表：spider / sites / parses / lives / rules / hosts / doh 逐项说明，含排错清单。' },
+      { name: 'TVBoxOS 配置字段注释', url: 'https://www.gitlink.org.cn/dmbj/TVBoxOS', tag: '字段表', cls: 'b', desc: '官方 config 模板逐行注释：searchable、quickSearch、filterable、playerType、采集接口类型对照。' },
+      { name: '影视仓 / TVBox 接口规范（社区）', url: 'https://gitee.com/ShiKouErMao/TVbox-interface', tag: '规范', cls: 'b', desc: '社区整理的 json 内资源格式与套娃（XPath）写法，csp_XPath / csp_XPathMac 命名含义。' }
+    ]
+  },
+  {
+    title: '可参考的配置接口', note: '第三方维护，随时可能失效；仅供学习与互通性测试',
+    items: [
+      { name: 'CatVodSpider 官方示例', url: 'https://raw.githubusercontent.com/FongMi/CatVodSpider/main/json/config.json', tag: '配置', cls: 'c', desc: '最标准的单仓示例，字段最少但结构完整，适合拿来对照本编辑器导出结果。' },
+      { name: 'raw.liucn.cc', url: 'https://raw.liucn.cc/box/m.json', tag: '配置', cls: 'c', desc: '社区流传较久的单仓配置，站点数量适中，适合测试导入与解析兼容性。' },
+      { name: '巧技 · pandown', url: 'http://pandown.pro/tvbox/tvbox.json', tag: '配置', cls: 'c', desc: '老牌配置地址之一，含点播与直播，常用于验证 CMS 直连类型站点。' },
+      { name: '饭太硬 · 镜像', url: 'https://cdn.jsdelivr.net/gh/qirenzhidao/tvbox18@main/fan.json', tag: '配置', cls: 'c', desc: '通过 jsDelivr 加速的 GitHub 配置，字段较多，适合观察各类站点写法。' },
+      { name: 'Yoursmile · XC', url: 'https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json', tag: '配置', cls: 'c', desc: 'agit.ai 托管的配置，国内访问较快，注意该域名偶有波动。' },
+      { name: '俊于 · top98', url: 'http://home.jundie.top:81/top98.json', tag: '配置', cls: 'c', desc: '含较多 jar 类站点，适合测试 spider 与站点 jar 的配合。' },
+      { name: '猫窝镜像 · 多仓', url: 'https://fm.t4tv.hz.cz/json/config.json', tag: '多仓', cls: 'c', desc: '镜像形态的多仓配置，可观察 {"urls":[…]} 索引结构。' },
+      { name: 'kstore · newwex', url: 'https://9280.kstore.vip/newwex.json', tag: '配置', cls: 'c', desc: 'kstore 空间托管的配置，属于近两年较常见的聚合写法。' }
+    ]
+  },
+  {
+    title: '直播源 / EPG / 台标', note: '直播源时效性最强，建议自己长期维护一份',
+    items: [
+      { name: 'Kimentanm / aptv', url: 'https://github.com/Kimentanm/aptv', tag: 'M3U', cls: 'a', desc: '持续更新的 IPTV m3u 合集，可直接写进 lives.url，也可作为自建直播源的上游。' },
+      { name: 'yuanzl77 / IPTV', url: 'https://github.com/yuanzl77/IPTV', tag: 'TXT', cls: 'a', desc: '经典 txt 直播源，格式为「分类,#genre# + 频道名,地址」，Lives type 0 可直接读。' },
+      { name: '51zmt EPG', url: 'http://epg.51zmt.top:8000/', tag: 'EPG', cls: 'a', desc: '常用节目单服务，按 {name}、{date} 模板拼地址填进 lives.epg。' },
+      { name: '台标占位规则', url: 'https://example.com/logo/{name}.png', tag: '台标', cls: 'b', desc: 'lives.logo 支持 {name} 占位符，换成自己的台标目录即可批量生效。' }
+    ]
+  },
+  {
+    title: '常用工具与加速', note: '让接口地址在电视上拉得动',
+    items: [
+      { name: 'jsDelivr', url: 'https://fastly.jsdelivr.net/gh/', tag: 'CDN', cls: 'a', desc: 'GitHub 仓库加速前缀，形如 https://fastly.jsdelivr.net/gh/用户名/仓库@分支/文件，稳定性优于多数镜像。' },
+      { name: 'gh-proxy', url: 'https://gh-proxy.com/', tag: '加速', cls: 'b', desc: 'GitHub raw 加速代理，把 raw.githubusercontent.com 换成该前缀即可（可用性会波动）。' },
+      { name: 'MD5 计算（Windows）', url: 'https://learn.microsoft.com/windows-server/administration/windows-commands/certutil', tag: '命令行', cls: 'b', desc: 'spider 的 md5 可用 certutil -hashfile spider.jar MD5 生成，Linux/macOS 用 md5sum。' },
+      { name: 'JSON 校验（RFC 8259）', url: 'https://www.rfc-editor.org/rfc/rfc8259', tag: '规范', cls: 'b', desc: '配置本质是严格 JSON：不能有注释、尾逗号、单引号，BOM 也要去掉。' }
+    ]
+  }
+];
+
+/* =================================================================
+   4. 字段手册
+   ================================================================= */
+const DOCS = [
+  {
+    title: '顶层字段', rows: [
+      ['spider', 'string', '爬虫 jar 地址。格式 url;md5;32位小写hex。站点 type 3 时找不到 csp_ 类，多半是这里不对。', '"https://x.com/spider.jar;md5;0123…abcd"'],
+      ['spiderJvm', 'string', '可选 class 版 jar（JVM 后端优先），Fongmi/TV 会忽略此字段。', '"https://x.com/spider.jar"'],
+      ['wallpaper', 'string', '首页轮播图接口，返回图片地址或 json。', '"https://x.com/api/bing"'],
+      ['logo', 'string', '应用图标地址，可留空。', '""'],
+      ['sites', 'array', '点播站点表，必填，客户端首页就是它。', '[{…}]'],
+      ['parses', 'array', '解析器表，决定“能搜到但播不了”时能不能救回来。', '[{…}]'],
+      ['lives', 'array', '直播源表，可不填。', '[{…}]'],
+      ['flags', 'array', '自定义分类标识，用于首页分类展示。', '["电影","电视剧"]'],
+      ['rules', 'array', 'HLS 广告分片过滤：hosts 子串匹配 + regex 删除片段。', '[{"name":"…","hosts":["lz"],"regex":["…"]}]'],
+      ['ads', 'array', '整域屏蔽列表，与 rules 语义不同，别混用。', '["static-ad.x.com"]'],
+      ['hosts', 'array', 'DNS 改写（不是代理），格式 原域名=替换域名。', '["hls.x.com=hls.x.cdn.net"]'],
+      ['doh', 'array', 'DNS over HTTPS，ips 是引导 IP，避免解析死循环。', '[{"name":"腾讯","url":"https://doh.pub/dns-query"}]'],
+      ['headers', 'array', '默认请求头。TV 端按 host 分组对象，Web 端读扁平表。', '[{"User-Agent":"okHttp/…"}]'],
+      ['proxy', 'array', '命中即强制走代理的 host，支持正则。', '["raw.githubusercontent.com"]'],
+      ['urls', 'array', '多仓索引，元素为 {url,name} 或裸字符串；客户端导入时只取第一个仓。', '[{"url":"…","name":"仓A"}]']
+    ]
+  },
+  {
+    title: 'sites 站点字段', rows: [
+      ['key', 'string', '唯一标识，必须不重复。同一个 jar 多个 ext 要起不同 key（如 Bili、Bili#2）。', '"demo_cms"'],
+      ['name', 'string', '界面展示名，可带 emoji。', '"🍃示例影视"'],
+      ['type', 'number', '0=XML(MacCMS)、1=JSON/CMS 直连、3=jar 爬虫(csp_)、4=远程/内置爬虫。', '1'],
+      ['api', 'string', '接口地址。csp_XXX 走 jar；.js/.mjs 走 drpy；park:key 走 Park 引擎；http(s) 当 CMS 直连。', '"csp_Demo"'],
+      ['ext', 'string', '传给爬虫的扩展参数；drpy 的 ./json/x.json 会按配置地址补成绝对 URL。', '"./json/demo.json"'],
+      ['jar', 'string', '站点级 jar（可选），省略用顶层 spider；只能写 dex。', '"https://x.com/ext.jar;md5;…"'],
+      ['playerType', 'number', '播放器：0=系统、1=IJK、2=EXO。个别源必须指定，否则黑屏。', '1'],
+      ['searchable', 'number', '是否参与聚合搜索：1 开 / 0 关。', '1'],
+      ['quickSearch', 'number', '是否参与快速搜索（首页下拉直搜）。', '1'],
+      ['filterable', 'number', '是否支持分类筛选。', '1'],
+      ['changeable', 'number', '是否允许切换线路。', '1'],
+      ['hide', 'number', '是否在列表中隐藏（部分客户端生效）。', '0'],
+      ['indexs', 'number', '首页索引数量，控制首屏抓取量。', '1'],
+      ['timeout', 'number', '请求超时（秒），源慢时调大。', '20'],
+      ['categories', 'array', '自定义分类列表，不填则用接口返回的分类。', '["电影","电视剧"]']
+    ]
+  },
+  {
+    title: 'parses 解析字段', rows: [
+      ['name', 'string', '解析器名称，显示在播放器切换列表。', '"聚合解析"'],
+      ['type', 'number', '0=WebView 嗅探、1=GET 解析返回直链、2=jar Json 解析、3=jar Mix 解析、4=超级解析（并发）。', '1'],
+      ['url', 'string', 'type 1 时是前缀地址，客户端会拼 target；type 2/3 时是 jar 内的类名 key。', '"https://x.com/parse/?url="'],
+      ['ext.flag', 'array', '优先适配的站点标识；命中优先用，不命中会回退到全部可用解析。', '{"flag":["qq","qiyi"]}'],
+      ['header', 'object', '解析请求头，部分站点校验 UA / Referer。', '{"User-Agent":"okhttp/3.8.1"}']
+    ]
+  },
+  {
+    title: 'lives 直播字段', rows: [
+      ['name', 'string', '直播源名称。', '"央视+卫视"'],
+      ['type', 'number', '0=纯 M3U/TXT、3=走 spider 的 Live 类。', '0'],
+      ['url', 'string', 'm3u / txt 地址；type 3 时可写 spider 内的 key。', '"https://x.com/live.m3u"'],
+      ['epg', 'string', '节目单地址，支持 {name}、{date} 占位。', '"https://epg.x.com/{name}.xml"'],
+      ['logo', 'string', '台标地址，支持 {name} 占位。', '"https://x.com/logo/{name}.png"'],
+      ['ua', 'string', '自定义 User-Agent，多值用逗号分隔。', '"okhttp/3.15"'],
+      ['playerType', 'number', '直播播放器：0 系统 / 1 IJK / 2 EXO。', '2'],
+      ['timeout', 'number', '拉流超时秒数。', '10']
+    ]
+  }
+];
+const FAQ = [
+  ['配置导入后一片空白 / 提示源地址为空？', '先确认地址返回的是严格 JSON：不能有 // 注释、尾逗号、BOM。用本页「源码」页粘贴内容点「应用到配置」，如果报错位置在第一个字符，多半是开头有 BOM 或 HTML（返回了网页而不是配置）。'],
+  ['单仓和多仓怎么选？', '单仓 = 一个 config.json 里直接写 sites/parses/lives，加载快、可控；多仓 = 顶层只写 urls 数组，客户端列出多个仓供切换。多仓本质上只是收藏夹，同一时刻只有一个仓生效，不要把所有站点堆进同一个仓。'],
+  ['站点能搜到，点开却播不了？', '九成是解析问题：检查 parses 是否有可用 type 1 地址；再检查站点 ext 是否为空、playerType 是否要改成 1(IJK)。如果站点是 csp_ 开头，确认 spider 的 jar 与 md5 正确，且该 class 确实在 jar 里。'],
+  ['spider 的 md5 怎么写？', 'spider 写成 地址;md5;32位小写十六进制。Windows 用 certutil -hashfile spider.jar MD5，Linux/macOS 用 md5sum spider.jar。md5 不对客户端会直接拒绝加载 jar。'],
+  ['api 里能不能用 127.0.0.1 或相对路径？', '不能。在电视和容器里 127.0.0.1 指向设备自己；相对路径在部分客户端也不会按配置地址补全。所有接口都写完整 http(s) 地址。'],
+  ['怎么把配置放到线上给电视用？', '把导出的 config.json 传到 GitHub / Gitee / 任意静态空间，拿到 raw 直链填进客户端「配置地址」。raw.githubusercontent.com 在国内常被墙，可套 jsDelivr 或 gh-proxy 前缀。']
+];
+
+/* =================================================================
+   5. 渲染：编辑器
+   ================================================================= */
+function renderAll() {
+  renderStats();
+  renderGroup();
+  renderValidationBadge();
+  renderSourceIfIdle();
+  autosave();
+}
+function renderStats() {
+  const c = state.cfg;
+  const searchable = c.sites.filter(s => Number(s.searchable) === 1).length;
+  const bytes = new Blob([JSON.stringify(buildConfig())]).size;
+  const kb = bytes > 1024 ? (bytes / 1024).toFixed(1) + ' KB' : bytes + ' B';
+  $('#stat').textContent = '站点 ' + c.sites.length + ' · 可搜 ' + searchable + ' · 解析 ' + c.parses.length + ' · 直播 ' + c.lives.length + ' · ' + kb;
+  $('#cSites').textContent = c.sites.length;
+  $('#cParses').textContent = c.parses.length;
+  $('#cLives').textContent = c.lives.length;
+}
+function renderGroup() {
+  const g = state.group;
+  $$('#groupSeg button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+  const isGlobal = g === 'global';
+  $('#tablePanel').hidden = isGlobal;
+  $('#globalPanel').hidden = !isGlobal;
+  $('#search').disabled = isGlobal;
+  $('#typeFilter').disabled = isGlobal || g !== 'sites';
+  $('#btnAdd').style.display = isGlobal ? 'none' : '';
+  if (isGlobal) { renderGlobal(); return; }
+  if (g === 'sites') renderSites();
+  else if (g === 'parses') renderParses();
+  else renderLives();
+}
+
+function siteTypeTag(t) {
+  const n = Number(t == null ? 1 : t);
+  return '<span class="tag t' + n + '">' + n + '</span>';
+}
+const FOOT_SITES = '<div class="panel-foot"><span>点击行在右侧编辑</span><span>拖动行可排序</span><span><kbd>↑</kbd><kbd>↓</kbd> 微调</span><span>勾选可批量处理</span><span><kbd>Ctrl</kbd>+<kbd>S</kbd> 导出</span></div>';
+
+function renderSites() {
+  const c = state.cfg;
+  const q = state.q.trim().toLowerCase();
+  const tf = state.typeFilter;
+  const rows = [];
+  c.sites.forEach((s, i) => {
+    if (tf !== '' && String(s.type == null ? '' : s.type) !== tf) return;
+    if (q) {
+      const hay = [s.key, s.name, s.api, s.ext, s.jar].map(v => String(v == null ? '' : v).toLowerCase()).join(' ');
+      if (hay.indexOf(q) === -1) return;
+    }
+    rows.push({ s, i });
+  });
+
+  let head = '<div class="panel-head"><h3>点播站点</h3><span class="sub">' + rows.length + ' / ' + c.sites.length + '</span>' +
+    '<div class="right">' +
+    '<button class="btn sm ghost" data-bulk="searchOn">全部可搜</button>' +
+    '<button class="btn sm ghost" data-bulk="searchOff">全部禁搜</button>' +
+    '<button class="btn sm ghost" data-bulk="dedupe">key 去重</button>' +
+    '<button class="btn sm ghost" data-bulk="sort">按名称排序</button>' +
+    '</div></div>';
+
+  if (!c.sites.length) {
+    $('#tablePanel').innerHTML = head + '<div class="empty"><div class="big">还没有站点</div>点右上角 <code>+ 新增</code> 添加，或去「模板」载入一份示例</div>';
+    return;
+  }
+  if (!rows.length) {
+    $('#tablePanel').innerHTML = head + '<div class="empty"><div class="big">没有匹配的站点</div>换个关键词，或清空筛选</div>';
+    return;
+  }
+
+  const selectedCount = state.checked.size;
+  let batch = '';
+  if (selectedCount) {
+    batch = '<div class="batchbar"><span>已选 <span class="n">' + selectedCount + '</span> 项</span>' +
+      '<button class="btn sm" data-bulk="onSearch">启用搜索</button>' +
+      '<button class="btn sm" data-bulk="offSearch">关闭搜索</button>' +
+      '<button class="btn sm" data-bulk="prefix">加前缀</button>' +
+      '<button class="btn sm danger" data-bulk="del">删除</button>' +
+      '<button class="btn sm ghost" data-bulk="clear" style="margin-left:auto">取消选择</button></div>';
+  }
+
+  const body = rows.map(({ s, i }) => {
+    const chk = state.checked.has(i) ? ' checked' : '';
+    return '<tr data-idx="' + i + '" draggable="true" class="' + (state.sel.g === 'sites' && state.sel.idx === i ? 'sel' : '') + '">' +
+      '<td class="c-sel" style="width:34px"><input type="checkbox" data-check="' + i + '"' + chk + ' style="accent-color:#38e0a4"></td>' +
+      '<td class="mono" style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(s.key) + '">' + (esc(s.key) || '<span style="color:#ff8f99">未填</span>') + '</td>' +
+      '<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (esc(s.name) || '<span style="color:#61748a">—</span>') + '</td>' +
+      '<td class="center" style="width:56px">' + siteTypeTag(s.type) + '</td>' +
+      '<td class="mono api" title="' + esc(s.api) + '">' + (esc(s.api) || '<span style="color:#ff8f99">未填</span>') + '</td>' +
+      '<td class="center" style="width:62px"><button class="pill ' + (Number(s.searchable) === 1 ? 'on' : '') + '" data-tg="searchable" data-idx="' + i + '">' + (Number(s.searchable) === 1 ? '开' : '关') + '</button></td>' +
+      '<td class="center" style="width:62px"><button class="pill ' + (Number(s.quickSearch) === 1 ? 'on' : '') + '" data-tg="quickSearch" data-idx="' + i + '">' + (Number(s.quickSearch) === 1 ? '开' : '关') + '</button></td>' +
+      '<td class="center" style="width:62px"><button class="pill ' + (Number(s.filterable) === 1 ? 'on' : '') + '" data-tg="filterable" data-idx="' + i + '">' + (Number(s.filterable) === 1 ? '开' : '关') + '</button></td>' +
+      '<td class="ops" style="width:110px">' +
+      '<button data-act="up" data-idx="' + i + '" title="上移">↑</button>' +
+      '<button data-act="down" data-idx="' + i + '" title="下移">↓</button>' +
+      '<button data-act="dup" data-idx="' + i + '" title="复制">⧉</button>' +
+      '<button class="d" data-act="del" data-idx="' + i + '" title="删除">✕</button>' +
+      '</td></tr>';
+  }).join('');
+
+  $('#tablePanel').innerHTML = head + batch +
+    '<div class="tablewrap"><table><thead><tr>' +
+    '<th style="width:34px"></th><th>key</th><th>名称</th><th class="center" style="width:56px">type</th><th>api / 接口</th>' +
+    '<th class="center" style="width:62px">搜索</th><th class="center" style="width:62px">快搜</th><th class="center" style="width:62px">筛选</th><th></th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div>' + FOOT_SITES;
+}
+
+function renderParses() {
+  const c = state.cfg;
+  let head = '<div class="panel-head"><h3>解析器</h3><span class="sub">' + c.parses.length + ' 项</span>' +
+    '<div class="right"><span style="font-size:11.5px;color:var(--dim)">没有可用解析时，多数站点会“能搜不能播”</span></div></div>';
+  if (!c.parses.length) {
+    $('#tablePanel').innerHTML = head + '<div class="empty"><div class="big">还没有解析器</div>点右上角 <code>+ 新增</code>，type 1 最常见</div>';
+    return;
+  }
+  const body = c.parses.map((p, i) => {
+    return '<tr data-idx="' + i + '" class="' + (state.sel.g === 'parses' && state.sel.idx === i ? 'sel' : '') + '">' +
+      '<td style="width:52px" class="center"><span class="tag t' + (p.type == null ? 1 : p.type) + '">' + (p.type == null ? 1 : p.type) + '</span></td>' +
+      '<td style="width:180px">' + (esc(p.name) || '<span style="color:#61748a">未命名</span>') + '</td>' +
+      '<td class="mono api" title="' + esc(p.url) + '">' + (esc(p.url) || '<span style="color:#61748a">嗅探 / jar 类名</span>') + '</td>' +
+      '<td class="mono" style="width:220px;color:#8ba0b8">' + esc(p.ext && p.ext.flag ? p.ext.flag.join(', ') : '') + '</td>' +
+      '<td class="ops" style="width:80px">' +
+      '<button data-act="up" data-idx="' + i + '" title="上移">↑</button>' +
+      '<button data-act="down" data-idx="' + i + '" title="下移">↓</button>' +
+      '<button class="d" data-act="del" data-idx="' + i + '" title="删除">✕</button></td></tr>';
+  }).join('');
+  $('#tablePanel').innerHTML = head +
+    '<div class="tablewrap"><table><thead><tr><th class="center" style="width:52px">type</th><th style="width:180px">名称</th><th>url / 类名</th><th style="width:220px">适配 flag</th><th></th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="panel-foot"><span>type 1 最常用</span><span>type 2/3 的 url 填 jar 内类名</span><span>没有可用解析时，多数站点只能搜不能播</span></div>';
+}
+
+function renderLives() {
+  const c = state.cfg;
+  let head = '<div class="panel-head"><h3>直播源</h3><span class="sub">' + c.lives.length + ' 项</span>' +
+    '<div class="right"><span style="font-size:11.5px;color:var(--dim)">type 0 = M3U/TXT，type 3 = 走 spider</span></div></div>';
+  if (!c.lives.length) {
+    $('#tablePanel').innerHTML = head + '<div class="empty"><div class="big">还没有直播源</div>只看点播可以不加，需要电视直播时点 <code>+ 新增</code></div>';
+    return;
+  }
+  const body = c.lives.map((l, i) => {
+    return '<tr data-idx="' + i + '" class="' + (state.sel.g === 'lives' && state.sel.idx === i ? 'sel' : '') + '">' +
+      '<td style="width:170px">' + (esc(l.name) || '<span style="color:#61748a">未命名</span>') + '</td>' +
+      '<td class="center" style="width:56px"><span class="tag t' + (l.type == null ? 0 : l.type) + '">' + (l.type == null ? 0 : l.type) + '</span></td>' +
+      '<td class="mono api" title="' + esc(l.url) + '">' + (esc(l.url) || '<span style="color:#61748a">—</span>') + '</td>' +
+      '<td class="mono" style="width:170px;color:#7e98b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(l.epg || '') + '</td>' +
+      '<td class="ops" style="width:80px">' +
+      '<button data-act="up" data-idx="' + i + '" title="上移">↑</button>' +
+      '<button data-act="down" data-idx="' + i + '" title="下移">↓</button>' +
+      '<button class="d" data-act="del" data-idx="' + i + '" title="删除">✕</button></td></tr>';
+  }).join('');
+  $('#tablePanel').innerHTML = head +
+    '<div class="tablewrap"><table><thead><tr><th style="width:170px">名称</th><th class="center" style="width:56px">type</th><th>地址</th><th style="width:170px">EPG</th><th></th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="panel-foot"><span>type 0 支持 M3U / TXT</span><span>epg 与 logo 支持 {name} 占位</span><span>直播源时效性强，建议长期维护自己的源</span></div>';
+}
+
+/* 全局与高级 */
+function jsonArea(key, label, hint) {
+  const val = state.cfg[key] && state.cfg[key].length ? JSON.stringify(state.cfg[key], null, 2) : '';
+  return '<div class="fld"><span class="lb">' + label + '<i title="' + esc(hint) + '">?</i></span>' +
+    '<textarea class="code" data-jsonkey="' + key + '" spellcheck="false" placeholder="[]">' + esc(val) + '</textarea>' +
+    '<div class="hintline" data-jsonstat="' + key + '">JSON 数组 · 留空则不写入配置</div></div>';
+}
+function renderGlobal() {
+  const c = state.cfg;
+  $('#globalPanel').innerHTML =
+    '<div class="grid2">' +
+    '<div class="gcard"><h4><span class="dot"></span>基础信息</h4>' +
+    '<div class="fld"><span class="lb">spider（爬虫 jar）<i title="格式：地址;md5;32位小写hex">?</i></span>' +
+    '<input type="text" data-gf="spider" value="' + esc(c.spider) + '" placeholder="https://…/spider.jar;md5;…"></div>' +
+    '<div class="fld"><span class="lb">wallpaper（首页轮播）</span>' +
+    '<input type="text" data-gf="wallpaper" value="' + esc(c.wallpaper) + '" placeholder="https://…/api/bing"></div>' +
+    '<div class="fld"><span class="lb">logo（应用图标）</span>' +
+    '<input type="text" data-gf="logo" value="' + esc(c.logo) + '" placeholder="可留空"></div>' +
+    '<div class="fld"><span class="lb">spiderJvm（可选 class jar）</span>' +
+    '<input type="text" data-gf="spiderJvm" value="' + esc(c.spiderJvm || '') + '" placeholder="仅 JVM 后端使用，Fongmi 会忽略"></div>' +
+    '<div class="hintline">改动会立即写入当前配置，导出时按标准顺序排列。</div>' +
+    '</div>' +
+    '<div class="gcard"><h4><span class="dot" style="background:var(--acc2)"></span>分类与多仓</h4>' +
+    jsonArea('flags', 'flags（分类标识）', '首页分类 tab，字符串数组') +
+    jsonArea('urls', 'urls（多仓索引）', '元素为 {url,name} 或裸字符串；有 urls 时客户端按多仓处理') +
+    '<div class="hintline">多仓与单仓不要混用：urls 存在时客户端通常优先走仓列表。</div>' +
+    '</div>' +
+    '<div class="gcard"><h4><span class="dot" style="background:var(--warn)"></span>网络与广告过滤</h4>' +
+    jsonArea('rules', 'rules（分片过滤）', 'hosts 子串匹配 + regex 删除片段') +
+    jsonArea('ads', 'ads（域名屏蔽）', '整域拒绝对，与 rules 不同') +
+    jsonArea('hosts', 'hosts（DNS 改写）', '格式 原域名=替换域名') +
+    '</div>' +
+    '<div class="gcard"><h4><span class="dot" style="background:#c084fc"></span>请求与代理</h4>' +
+    jsonArea('doh', 'doh（DoH）', '{name,url,ips} 数组，ips 为引导 IP') +
+    jsonArea('headers', 'headers（默认请求头）', '扁平对象数组或 {host,header} 结构') +
+    jsonArea('proxy', 'proxy（强制代理 host）', '字符串数组，支持正则') +
+    '</div></div>';
+}
+
+/* =================================================================
+   6. 抽屉：条目编辑
+   ================================================================= */
+function currentObj() {
+  const g = state.sel.g, i = state.sel.idx;
+  if (i < 0) return null;
+  const arr = state.cfg[g];
+  return arr ? arr[i] : null;
+}
+function openDrawer(g, idx) {
+  state.sel = { g, idx };
+  renderGroup();
+  const obj = currentObj();
+  if (!obj) return;
+  const isSite = g === 'sites', isParse = g === 'parses';
+  $('#drTitle').textContent = isSite ? '编辑站点' : isParse ? '编辑解析器' : '编辑直播源';
+  const tag = $('#drTag');
+  tag.hidden = false;
+  tag.className = 'tag t' + (obj.type == null ? (isSite ? 1 : 0) : obj.type);
+  tag.textContent = 'type ' + (obj.type == null ? (isSite ? 1 : 0) : obj.type);
+  $('#drBody').innerHTML = isSite ? siteForm(obj) : isParse ? parseForm(obj) : liveForm(obj);
+  $('#drFoot').innerHTML =
+    '<button class="btn sm" data-dact="up">↑ 上移</button>' +
+    '<button class="btn sm" data-dact="down">↓ 下移</button>' +
+    (isSite ? '<button class="btn sm" data-dact="dup">复制一份</button>' : '') +
+    '<button class="btn sm danger" data-dact="del" style="margin-left:auto">删除</button>';
+  $('#drawer').classList.add('open');
+}
+function closeDrawer() {
+  $('#drawer').classList.remove('open');
+  state.sel.idx = -1;
+  renderGroup();
+}
+function field(label, inner, hint) {
+  return '<div class="fld"><span class="lb">' + label + (hint ? '<i title="' + esc(hint) + '">?</i>' : '') + '</span>' + inner + '</div>';
+}
+function txt(f, v, ph) {
+  return '<input type="text" data-f="' + f + '" value="' + esc(v == null ? '' : v) + '" placeholder="' + esc(ph || '') + '">';
+}
+function num(f, v, ph) {
+  return '<input type="number" data-f="' + f + '" data-num="1" value="' + esc(v == null ? '' : v) + '" placeholder="' + esc(ph || '') + '">';
+}
+function sel(f, v, opts) {
+  return '<select data-f="' + f + '">' + opts.map(o => '<option value="' + o[0] + '"' + (String(v) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
+}
+function sw(f, v, label) {
+  return '<label class="sw"><input type="checkbox" data-f="' + f + '" data-bool="1"' + (Number(v) === 1 ? ' checked' : '') + '><span>' + label + '</span></label>';
+}
+function advJson(obj) {
+  return '<details class="adv" style="margin-top:14px"><summary>高级：直接编辑整条 JSON（保留自定义字段）</summary><div class="inner">' +
+    '<textarea class="code" data-json="1" spellcheck="false" style="min-height:180px">' + esc(JSON.stringify(obj, null, 2)) + '</textarea>' +
+    '<div class="hintline">适用于 click、style、header 等本页表单未覆盖的字段。修改后失焦即生效，格式错误会标红。</div></div></details>';
+}
+function siteForm(s) {
+  return field('key（唯一标识）', txt('key', s.key, 'demo_cms'), '必须唯一，重复会导致站点互相覆盖') +
+    field('name（展示名）', txt('name', s.name, '示例影视')) +
+    '<div class="row2">' +
+    field('type（站点类型）', sel('type', s.type == null ? 1 : s.type, [[1, '1 · CMS/JSON 直连'], [0, '0 · XML (MacCMS)'], [3, '3 · jar 爬虫 (csp_)'], [4, '4 · 远程/内置爬虫']])) +
+    field('playerType', sel('playerType', s.playerType == null ? '' : s.playerType, [['', '默认'], [0, '0 · 系统'], [1, '1 · IJK'], [2, '2 · EXO']])) +
+    '</div>' +
+    field('api（接口地址 / 类名）', txt('api', s.api, 'csp_XXX 或 https://…/api.php/provide/vod'), 'csp_ 开头走 jar；.js 走 drpy；http(s) 当 CMS 直连') +
+    field('ext（扩展参数）', txt('ext', s.ext, '可空；drpy 常写 ./json/xxx.json')) +
+    field('jar（站点级爬虫，可空）', txt('jar', s.jar, '省略则用顶层 spider')) +
+    '<div class="switches">' +
+    sw('searchable', s.searchable, '可搜索') + sw('quickSearch', s.quickSearch, '快速搜索') +
+    sw('filterable', s.filterable, '分类筛选') + sw('changeable', s.changeable, '可切换线路') +
+    sw('hide', s.hide, '列表隐藏') +
+    '</div>' +
+    '<div class="row2">' +
+    field('indexs', num('indexs', s.indexs, '1')) +
+    field('timeout（秒）', num('timeout', s.timeout, '20')) +
+    '</div>' +
+    field('categories（分类，逗号分隔）',
+      '<input type="text" data-f="categories" data-list="1" value="' + esc(Array.isArray(s.categories) ? s.categories.join(', ') : '') + '" placeholder="电影, 电视剧, 综艺, 动漫">') +
+    advJson(s);
+}
+function parseForm(p) {
+  return field('name（名称）', txt('name', p.name, '聚合解析')) +
+    field('type（解析类型）', sel('type', p.type == null ? 1 : p.type, [[0, '0 · WebView 嗅探'], [1, '1 · GET 解析（返回直链）'], [2, '2 · jar Json 解析'], [3, '3 · jar Mix 解析'], [4, '4 · 超级解析（并发）']])) +
+    field('url（前缀地址 / jar 类名）', txt('url', p.url, 'type1: https://…/parse/?url=   type2/3: 类名 key')) +
+    field('适配 flag（逗号分隔）', '<input type="text" data-flag="1" value="' + esc(p.ext && Array.isArray(p.ext.flag) ? p.ext.flag.join(', ') : '') + '" placeholder="qq, qiyi, youku">', '命中 flag 的解析优先使用；不命中会回退') +
+    advJson(p);
+}
+function liveForm(l) {
+  return field('name（名称）', txt('name', l.name, '央视+卫视')) +
+    field('type（直播类型）', sel('type', l.type == null ? 0 : l.type, [[0, '0 · M3U / TXT'], [3, '3 · 走 spider 的 Live 类']])) +
+    field('url（直播地址 / key）', txt('url', l.url, 'https://…/live.m3u')) +
+    '<div class="row2">' +
+    field('ua（自定义 UA）', txt('ua', l.ua, 'okhttp/3.15')) +
+    field('playerType', sel('playerType', l.playerType == null ? '' : l.playerType, [['', '默认'], [0, '0 · 系统'], [1, '1 · IJK'], [2, '2 · EXO']])) +
+    '</div>' +
+    field('epg（节目单）', txt('epg', l.epg, '支持 {name} / {date} 占位')) +
+    field('logo（台标）', txt('logo', l.logo, '支持 {name} 占位')) +
+    field('timeout（秒）', num('timeout', l.timeout, '10')) +
+    advJson(l);
+}
+
+/* 字段写入 */
+function writeField(el) {
+  const obj = currentObj();
+  if (!obj) return;
+  const f = el.dataset.f;
+  let v;
+  if (el.dataset.bool) v = el.checked ? 1 : 0;
+  else if (el.dataset.num) v = el.value === '' ? null : Number(el.value);
+  else if (el.dataset.list) { const arr = el.value.split(/[,，\n]/).map(x => x.trim()).filter(Boolean); v = arr.length ? arr : null; }
+  else v = el.value;
+  if (v === null || v === '') delete obj[f]; else obj[f] = v;
+  if (f === 'type') {
+    const tag = $('#drTag');
+    tag.className = 'tag t' + v;
+    tag.textContent = 'type ' + v;
+  }
+  syncAdv(obj);
+  renderStats();
+  renderGroup();
+  autosave();
+}
+function syncAdv(obj) {
+  const adv = $('#drBody textarea[data-json]');
+  if (!adv || document.activeElement === adv) return;
+  adv.value = JSON.stringify(obj, null, 2);
+}
+function writeJson(el) {
+  const obj = currentObj();
+  if (!obj) return;
+  try {
+    const parsed = JSON.parse(el.value);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('必须是一个对象');
+    Object.keys(obj).forEach(k => delete obj[k]);
+    Object.assign(obj, parsed);
+    el.classList.remove('bad');
+    toast('已更新整条配置', 'ok', 1400);
+    renderGroup(); renderStats(); autosave();
+    openDrawer(state.sel.g, state.sel.idx);
+  } catch (e) {
+    el.classList.add('bad');
+    toast('JSON 错误：' + e.message, 'err', 3000);
+  }
+}
+function writeParseFlag(el) {
+  const obj = currentObj(); if (!obj) return;
+  const arr = el.value.split(/[,，\n]/).map(x => x.trim()).filter(Boolean);
+  if (!arr.length) { if (obj.ext) { delete obj.ext.flag; if (!Object.keys(obj.ext).length) delete obj.ext; } }
+  else { obj.ext = obj.ext && typeof obj.ext === 'object' ? obj.ext : {}; obj.ext.flag = arr; }
+  syncAdv(obj);
+  renderGroup(); autosave();
+}
+
+/* =================================================================
+   7. 增删 / 排序 / 批量
+   ================================================================= */
+function addItem(g) {
+  snap();
+  const arr = state.cfg[g];
+  let obj;
+  if (g === 'sites') obj = { key: 'new_site_' + (arr.length + 1), name: '新建站点', type: 1, api: '', searchable: 1, quickSearch: 1, filterable: 1 };
+  else if (g === 'parses') obj = { name: '新解析', type: 1, url: '' };
+  else obj = { name: '新直播源', type: 0, url: '', playerType: 2 };
+  arr.push(obj);
+  renderAll();
+  openDrawer(g, arr.length - 1);
+  toast('已添加，右侧填写详细信息', 'ok', 1600);
+}
+function delItem(g, i) {
+  const obj = state.cfg[g][i];
+  const name = obj && (obj.name || obj.key) ? (obj.name || obj.key) : '该项';
+  if (!confirm('确定删除「' + name + '」吗？可用 Ctrl+Z 撤销。')) return;
+  snap();
+  state.cfg[g].splice(i, 1);
+  state.checked.clear();
+  if (state.sel.idx === i) closeDrawer();
+  renderAll();
+  toast('已删除', 'ok', 1400);
+}
+function moveItem(g, i, dir) {
+  const arr = state.cfg[g];
+  const j = i + dir;
+  if (j < 0 || j >= arr.length) return;
+  snap();
+  const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  if (state.sel.idx === i) state.sel.idx = j;
+  else if (state.sel.idx === j) state.sel.idx = i;
+  renderAll();
+  if ($('#drawer').classList.contains('open')) openDrawer(state.sel.g, state.sel.idx);
+}
+function dupItem(g, i) {
+  snap();
+  const copy = clone(state.cfg[g][i]);
+  if (g === 'sites') {
+    let base = String(copy.key || 'site').replace(/#\d+$/, '');
+    let n = 2;
+    while (state.cfg.sites.some(s => s.key === base + '#' + n)) n++;
+    copy.key = base + '#' + n;
+    copy.name = (copy.name || '') + ' 副本';
+  }
+  state.cfg[g].splice(i + 1, 0, copy);
+  renderAll();
+  openDrawer(g, i + 1);
+}
+
+/* 批量操作 */
+function bulk(act) {
+  const c = state.cfg;
+  if (act === 'clear') { state.checked.clear(); return renderGroup(); }
+  if (act === 'searchOn' || act === 'searchOff') {
+    snap();
+    c.sites.forEach(s => s.searchable = act === 'searchOn' ? 1 : 0);
+    renderAll(); return toast(act === 'searchOn' ? '已全部启用搜索' : '已全部关闭搜索', 'ok');
+  }
+  if (act === 'dedupe') {
+    snap();
+    const seen = {};
+    let fixed = 0;
+    c.sites.forEach(s => {
+      if (!s.key) { s.key = 'site_' + Math.random().toString(36).slice(2, 7); fixed++; return; }
+      if (seen[s.key]) {
+        let n = 2, base = String(s.key).replace(/#\d+$/, '');
+        while (seen[base + '#' + n]) n++;
+        s.key = base + '#' + n; fixed++;
+      }
+      seen[s.key] = 1;
+    });
+    renderAll();
+    return toast(fixed ? '处理了 ' + fixed + ' 个重复/空 key' : '没有重复 key', fixed ? 'ok' : 'warn');
+  }
+  if (act === 'sort') {
+    snap();
+    c.sites.sort((a, b) => String(a.name || a.key || '').localeCompare(String(b.name || b.key || ''), 'zh-Hans-CN'));
+    renderAll(); return toast('已按名称排序', 'ok');
+  }
+  const idxs = Array.from(state.checked).sort((a, b) => b - a);
+  if (!idxs.length) return toast('请先勾选条目', 'warn');
+  if (act === 'onSearch' || act === 'offSearch') {
+    snap();
+    idxs.forEach(i => { if (c.sites[i]) c.sites[i].searchable = act === 'onSearch' ? 1 : 0; });
+    renderAll(); return toast('已更新 ' + idxs.length + ' 个站点', 'ok');
+  }
+  if (act === 'prefix') {
+    const p = prompt('给选中站点名称加前缀（可输入 emoji 或文字）', '★ ');
+    if (p === null) return;
+    snap();
+    idxs.forEach(i => { if (c.sites[i]) c.sites[i].name = p + (c.sites[i].name || ''); });
+    renderAll(); return toast('已加前缀', 'ok');
+  }
+  if (act === 'del') {
+    if (!confirm('删除选中的 ' + idxs.length + ' 个站点？可用 Ctrl+Z 撤销。')) return;
+    snap();
+    idxs.forEach(i => c.sites.splice(i, 1));
+    state.checked.clear();
+    renderAll(); return toast('已删除', 'ok');
+  }
+}
+
+/* =================================================================
+   8. 校验
+   ================================================================= */
+function validateConfig() {
+  const c = state.cfg, out = [];
+  const push = (lv, msg, jump) => out.push({ lv, msg, jump });
+
+  if (!c.sites.length && !c.urls.length) push('error', '配置里没有任何站点：sites 为空，客户端首页会是一片空白。');
+  if (c.sites.length && !c.parses.length) push('warn', '没有配置 parses：多数站点会“能搜到但播不了”，建议至少加一条 type 1 解析。');
+  if (c.sites.length > 80) push('info', '站点数量 ' + c.sites.length + ' 个，聚合搜索目标过多会明显变慢，建议精简到 40 个以内。');
+  if (c.urls.length && c.sites.length) push('info', '配置里同时存在 urls（多仓）与 sites，不同客户端行为不一致，建议二选一。');
+
+  if (c.spider && !/;md5;[0-9a-f]{32}$/i.test(c.spider.trim())) push('warn', 'spider 未带 md5 校验（格式 地址;md5;32位小写hex），部分客户端会拒绝加载 jar。');
+
+  const keys = {};
+  c.sites.forEach((s, i) => {
+    const label = '站点 #' + (i + 1) + (s.name ? '「' + s.name + '」' : '');
+    const jump = { g: 'sites', i };
+    if (!s.key) push('error', label + ' 缺少 key（唯一标识）。', jump);
+    else if (keys[s.key]) push('error', label + ' 的 key「' + s.key + '」重复，会与前面的站点互相覆盖。', jump);
+    else keys[s.key] = 1;
+    if (!s.name) push('warn', label + ' 缺少 name，界面会显示为空。', jump);
+    if (!s.api) push('error', label + ' 缺少 api，无法加载内容。', jump);
+    else {
+      const api = String(s.api).trim();
+      if (/^csp_/i.test(api)) {
+        if (!c.spider && !s.jar) push('error', label + ' 使用 csp_ 类，但既没有顶层 spider 也没有站点 jar。', jump);
+        if (Number(s.type) !== 3) push('warn', label + ' 的 api 是 csp_ 类，type 建议设为 3。', jump);
+      } else if (/\.(js|mjs)(\?|$)/i.test(api)) {
+        if (Number(s.type) !== 3) push('warn', label + ' 的 api 是 .js 脚本，type 建议设为 3（drpy）。', jump);
+      } else if (/^https?:\/\//i.test(api)) {
+        if (Number(s.type) === 3) push('warn', label + ' 的 api 是 http 地址但 type=3，若不是 drpy 脚本应改成 1。', jump);
+      } else if (!/^park:/i.test(api)) {
+        push('warn', label + ' 的 api 既不是 csp_ 类、也不是 http(s) 地址或 .js 脚本，客户端可能无法识别。', jump);
+      }
+      if (/localhost|127\.0\.0\.1|^\.\//.test(api)) push('warn', label + ' 的 api 含 localhost / 相对路径，在电视上会指向设备自身。', jump);
+      if (/^http:\/\//i.test(api)) push('info', label + ' 使用明文 http，部分系统会拦截请求。', jump);
+    }
+    if (s.jar && !/;md5;/i.test(String(s.jar))) push('warn', label + ' 的站点 jar 未带 md5。', jump);
+    if (Number(s.type) === 3 && /^csp_/i.test(String(s.api || '')) && !s.ext) push('info', label + ' 没有 ext 参数，若该 class 需要 ext 会取不到数据。', jump);
+  });
+
+  c.parses.forEach((p, i) => {
+    const label = '解析 #' + (i + 1) + (p.name ? '「' + p.name + '」' : '');
+    const jump = { g: 'parses', i };
+    if (!p.name) push('warn', label + ' 缺少 name。', jump);
+    const t = Number(p.type);
+    if (t === 1 && !/^https?:\/\//i.test(String(p.url || ''))) push('error', label + ' 是 type 1，但 url 不是 http(s) 前缀地址。', jump);
+    if ((t === 2 || t === 3) && (!p.url || /^https?:\/\//i.test(String(p.url)))) push('warn', label + ' 是 jar 解析，url 应填 jar 内的类名 key（如 Demo）。', jump);
+    if (t === 4) push('info', label + ' 使用超级解析（type 4），部分客户端不支持。', jump);
+  });
+
+  c.lives.forEach((l, i) => {
+    const label = '直播 #' + (i + 1) + (l.name ? '「' + l.name + '」' : '');
+    const jump = { g: 'lives', i };
+    if (!l.name) push('warn', label + ' 缺少 name。', jump);
+    if (!l.url) push('warn', label + ' 缺少 url。', jump);
+    else if (Number(l.type) !== 3 && !/^https?:\/\//i.test(String(l.url))) push('warn', label + ' 的 url 不是 http(s) 地址。', jump);
+    if (l.epg && String(l.epg).indexOf('{name}') === -1) push('info', label + ' 的 epg 没有 {name} 占位，节目单可能无法按频道匹配。', jump);
+  });
+
+  if (!out.length) push('ok', '没有发现问题：结构完整，字段合法，可以直接导出使用。');
+  return out;
+}
+function renderValidationBadge() {
+  const issues = validateConfig();
+  const err = issues.filter(x => x.lv === 'error').length;
+  const warn = issues.filter(x => x.lv === 'warn').length;
+  const btn = $('#btnValidate');
+  btn.textContent = err || warn ? '校验 · ' + (err ? err + ' 错误' : '') + (err && warn ? ' / ' : '') + (warn ? warn + ' 警告' : '') : '校验 · 通过';
+  btn.className = 'btn ' + (err ? 'danger' : warn ? 'warn' : 'ghost');
+  btn.dataset.issues = JSON.stringify(issues);
+}
+function showValidation() {
+  const issues = validateConfig();
+  const err = issues.filter(x => x.lv === 'error').length;
+  const warn = issues.filter(x => x.lv === 'warn').length;
+  const info = issues.filter(x => x.lv === 'info').length;
+  $('#valSum').textContent = '错误 ' + err + ' · 警告 ' + warn + ' · 提示 ' + info;
+  $('#valSum').style.color = err ? 'var(--err)' : warn ? 'var(--warn)' : 'var(--acc)';
+  $('#valList').innerHTML = issues.map(it => {
+    const map = { error: '错误', warn: '警告', info: '提示', ok: '通过' };
+    let jump = '';
+    if (it.jump) {
+      const gname = it.jump.g === 'sites' ? '站点' : it.jump.g === 'parses' ? '解析' : '直播';
+      jump = '<button class="jump" data-jump="' + it.jump.g + ':' + it.jump.i + '">定位 → ' + gname + ' #' + (it.jump.i + 1) + '</button>';
+    }
+    return '<div class="vi"><span class="sv ' + it.lv + '">' + map[it.lv] + '</span><span>' + esc(it.msg) + '</span>' + jump + '</div>';
+  }).join('');
+  $('#valPanel').hidden = false;
+}
+function jumpTo(g, i) {
+  state.group = g; state.q = ''; state.typeFilter = '';
+  $('#search').value = ''; $('#typeFilter').value = '';
+  renderGroup();
+  openDrawer(g, i);
+  const row = $('#tablePanel').querySelector('tr[data-idx="' + i + '"]');
+  if (row) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+/* =================================================================
+   9. 源码视图
+   ================================================================= */
+function highlight(json) {
+  const s = esc(json);
+  return s.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+    let cls = 't-num';
+    if (/^"/.test(m)) cls = /:$/.test(m) ? 't-key' : 't-str';
+    else if (/true|false/.test(m)) cls = 't-bool';
+    else if (/null/.test(m)) cls = 't-null';
+    return '<span class="' + cls + '">' + m + '</span>';
+  });
+}
+function setSource(text, force) {
+  const ta = $('#srcTA');
+  if (!force && state.srcDirty) return;
+  ta.value = text;
+  state.srcDirty = false;
+  syncSource();
+}
+function syncSource() {
+  const ta = $('#srcTA'), hl = $('#hl'), gut = $('#gutter');
+  hl.innerHTML = highlight(ta.value) + '\n';
+  const lines = ta.value.split('\n').length;
+  gut.innerHTML = new Array(lines).fill('<div></div>').join('');
+  const bytes = new Blob([ta.value]).size;
+  $('#srcStat').textContent = lines + ' 行 · ' + (bytes > 1024 ? (bytes / 1024).toFixed(1) + ' KB' : bytes + ' B');
+}
+function renderSourceIfIdle() {
+  if (state.view !== 'source') return;
+  if (!state.srcDirty) setSource(JSON.stringify(buildConfig(), null, 2), true);
+}
+function sourceError(err, text) {
+  const box = $('#srcErr');
+  let line = 0, col = 0;
+  const m = /line (\d+) column (\d+)/.exec(err.message);
+  if (m) { line = +m[1]; col = +m[2]; }
+  else {
+    const p = /position (\d+)/.exec(err.message);
+    if (p) {
+      const idx = +p[1];
+      const before = text.slice(0, idx).split('\n');
+      line = before.length; col = before[before.length - 1].length + 1;
+    }
+  }
+  box.className = 'srcerr on';
+  box.textContent = 'JSON 解析失败' + (line ? '（第 ' + line + ' 行，第 ' + col + ' 列）' : '') + '：' + err.message;
+}
+function applySource() {
+  const text = $('#srcTA').value;
+  const r = tryParseJSON(text);
+  if (!r.ok) { sourceError(r.err, text); return toast('JSON 有语法错误，先修好再应用', 'err', 2600); }
+  if (!r.data || typeof r.data !== 'object') { toast('配置必须是一个 JSON 对象', 'err'); return; }
+  snap();
+  state.cfg = normalize(r.data);
+  state.checked.clear();
+  state.srcDirty = false;
+  $('#srcErr').className = 'srcerr';
+  renderAll();
+  toast('已应用到配置', 'ok');
+}
+
+/* =================================================================
+   10. 导入 / 导出
+   ================================================================= */
+function openModal(title, body, foot) {
+  $('#dialog').innerHTML =
+    '<div class="mh"><h3>' + esc(title) + '</h3><button class="x" data-close="1">×</button></div>' +
+    '<div class="mb">' + body + '</div>' +
+    (foot ? '<div class="mf">' + foot + '</div>' : '');
+  $('#modal').hidden = false;
+}
+function closeModal() { $('#modal').hidden = true; $('#dialog').innerHTML = ''; }
+
+function openImport() {
+  openModal('导入配置',
+    '<div class="tabsmini" id="impTabs">' +
+    '<button class="on" data-itab="paste">粘贴文本</button>' +
+    '<button data-itab="file">本地文件</button>' +
+    '<button data-itab="url">在线地址</button>' +
+    '</div>' +
+    '<div id="impPane"></div>',
+    '<button class="btn ghost" data-close="1">取消</button><button class="btn primary" id="impGo">解析并导入</button>');
+  renderImportPane('paste');
+}
+function renderImportPane(kind) {
+  const modeHtml = '<div class="fld" style="margin-top:12px"><span class="lb">导入方式</span><div class="radio">' +
+    '<label><input type="radio" name="impmode" value="replace" checked> 覆盖当前配置</label>' +
+    '<label><input type="radio" name="impmode" value="merge"> 合并站点（按 key 去重）</label></div></div>';
+  if (kind === 'paste') {
+    $('#impPane').innerHTML =
+      '<div class="fld"><span class="lb">粘贴配置内容</span><textarea class="code" id="impText" style="min-height:220px" placeholder="支持 4 种形式：标准 JSON、整段 Base64、图片包（…**base64）、多仓索引 {&quot;urls&quot;:[…]}"></textarea></div>' + modeHtml;
+  } else if (kind === 'file') {
+    $('#impPane').innerHTML =
+      '<div class="fileline"><input type="file" id="impFile" accept=".json,.txt,.js,.mjs"></div>' +
+      '<div class="hintline">选择本地 config.json / .txt / .mjs 文件，内容会读进编辑器预览。</div>' + modeHtml;
+  } else {
+    $('#impPane').innerHTML =
+      '<div class="fld"><span class="lb">配置地址</span><input type="text" id="impUrl" placeholder="https://…/config.json"></div>' +
+      '<div class="hintline">浏览器直连会受跨域（CORS）限制，拉取失败属于正常现象；此时可复制地址在客户端里试，或把内容粘贴到「粘贴文本」。</div>' + modeHtml;
+  }
+  $$('#impTabs button').forEach(b => b.classList.toggle('on', b.dataset.itab === kind));
+}
+function detectPayload(raw) {
+  let t = String(raw || '').trim();
+  if (!t) return { error: '内容为空' };
+  const star = t.lastIndexOf('**');
+  if (star > -1 && t.length - star < 2000000) t = t.slice(star + 2).trim();
+  const direct = tryParseJSON(t);
+  if (direct.ok) return { data: direct.data, how: 'JSON' };
+  if (/^[A-Za-z0-9+/=_\-\s]+$/.test(t) && t.length > 8) {
+    try {
+      const dec = b64decode(t);
+      const j = tryParseJSON(dec);
+      if (j.ok) return { data: j.data, how: 'Base64' };
+    } catch (e) { }
+  }
+  return { error: direct.err.message };
+}
+function doImport() {
+  const mode = ($('#dialog').querySelector('input[name="impmode"]:checked') || {}).value || 'replace';
+  const kind = ($('#impTabs .on') || {}).dataset ? $('#impTabs .on').dataset.itab : 'paste';
+  if (kind === 'url') {
+    const u = ($('#impUrl') || {}).value || '';
+    if (!u) return toast('请填写配置地址', 'warn');
+    toast('正在拉取…', '', 1200);
+    fetchWithTimeout(u, 9000).then(txt => {
+      const r = detectPayload(txt);
+      if (r.error) { toast('拉取到的内容不是合法配置（可能被拦截或返回网页）', 'err', 3000); return; }
+      finishImport(r, mode);
+    }).catch(e => {
+      toast('拉取失败：' + e.message + '（多为跨域限制，请改用粘贴）', 'err', 4200);
+    });
+    return;
+  }
+  let text = '';
+  if (kind === 'paste') text = ($('#impText') || {}).value || '';
+  if (!text) return toast('没有可导入的内容', 'warn');
+  const r = detectPayload(text);
+  if (r.error) return toast('无法识别：' + r.error, 'err', 3600);
+  finishImport(r, mode);
+}
+function finishImport(r, mode) {
+  let data = r.data;
+  if (data && data.urls && !data.sites) {
+    closeModal();
+    openRepoPicker(data.urls);
+    return;
+  }
+  if (!data || typeof data !== 'object') return toast('配置格式不正确', 'err');
+  snap();
+  if (mode === 'merge') {
+    const existing = {}; state.cfg.sites.forEach(s => existing[s.key] = 1);
+    const incoming = Array.isArray(data.sites) ? data.sites : [];
+    let added = 0;
+    incoming.forEach(s => {
+      if (!s || typeof s !== 'object') return;
+      if (s.key && existing[s.key]) return;
+      state.cfg.sites.push(s); if (s.key) existing[s.key] = 1; added++;
+    });
+    if (Array.isArray(data.parses)) state.cfg.parses = state.cfg.parses.concat(data.parses);
+    if (Array.isArray(data.lives)) state.cfg.lives = state.cfg.lives.concat(data.lives);
+    if (data.spider && !state.cfg.spider) state.cfg.spider = data.spider;
+    closeModal(); renderAll();
+    toast('合并完成：新增 ' + added + ' 个站点', 'ok', 2600);
+  } else {
+    state.cfg = normalize(data);
+    state.checked.clear();
+    closeModal(); closeDrawer(); renderAll();
+    toast('导入成功（' + r.how + '）：' + state.cfg.sites.length + ' 个站点', 'ok', 2600);
+  }
+}
+function openRepoPicker(urls) {
+  const items = urls.map((u, i) => {
+    const url = typeof u === 'string' ? u : (u.url || '');
+    const name = typeof u === 'string' ? (url.split('/')[2] || url) : (u.name || url);
+    return { url, name, i };
+  });
+  openModal('检测到多仓索引',
+    '<div class="notice" style="margin-top:0">这是一个多仓配置（' + items.length + ' 个仓）。客户端一次只加载一个仓，你可以：直接保存为多仓索引，或选择某个仓尝试拉取它的 config.json。</div>' +
+    items.map(it => '<div class="res" style="margin-bottom:8px"><div class="rt"><b>' + esc(it.name) + '</b><span class="bd c">仓 ' + (it.i + 1) + '</span></div>' +
+      '<div class="url">' + esc(it.url) + '</div>' +
+      '<div class="ra"><button data-repo="' + it.i + '">尝试拉取此仓</button><button data-copyurl="' + esc(it.url) + '">复制地址</button></div></div>').join(''),
+    '<button class="btn ghost" data-close="1">取消</button><button class="btn primary" id="keepRepo">保存为多仓索引</button>');
+  $('#dialog')._repos = items;
+}
+function fetchWithTimeout(url, ms) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { signal: ctrl.signal, cache: 'no-store' }).then(r => {
+    clearTimeout(t);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).catch(e => { clearTimeout(t); throw e; });
+}
+
+/* 导出 */
+function openExport() {
+  const json = JSON.stringify(buildConfig(), null, 2);
+  const issues = validateConfig();
+  const err = issues.filter(x => x.lv === 'error').length;
+  const warn = issues.filter(x => x.lv === 'warn').length;
+  openModal('导出配置',
+    '<div class="tabsmini" id="expTabs"><button class="on" data-etab="json">JSON</button><button data-etab="b64">Base64</button><button data-etab="repo">多仓索引</button></div>' +
+    '<div id="expPane"></div>' +
+    '<div class="hintline" style="margin-top:10px">' + (err ? '<span class="bad">当前配置有 ' + err + ' 处错误</span>，建议先修好再上线' : warn ? '<span style="color:var(--warn)">有 ' + warn + ' 处警告，可正常使用</span>' : '<span class="ok">校验通过</span>') + ' · 体积 ' + (new Blob([json]).size / 1024).toFixed(1) + ' KB</div>',
+    '<button class="btn ghost" data-close="1">关闭</button><button class="btn" id="expCopy">复制</button><button class="btn primary" id="expDl">下载文件</button>');
+  renderExportPane('json', json);
+}
+function renderExportPane(tab, json) {
+  json = json || JSON.stringify(buildConfig(), null, 2);
+  $$('#expTabs button').forEach(b => b.classList.toggle('on', b.dataset.etab === tab));
+  if (tab === 'json') {
+    $('#expPane').innerHTML = '<div class="mono-box">' + esc(json) + '</div>';
+  } else if (tab === 'b64') {
+    const b = b64encode(json);
+    $('#expPane').innerHTML = '<div class="hintline" style="margin-bottom:8px">整段 Base64（部分接口站用这种形式分发，客户端能自动解开）。</div><div class="mono-box" style="word-break:break-all;white-space:pre-wrap">' + esc(b) + '</div>';
+  } else {
+    $('#expPane').innerHTML =
+      '<div class="fld"><span class="lb">你的配置线上地址</span><input type="text" id="expRepoUrl" placeholder="https://…/config.json"></div>' +
+      '<div class="fld"><span class="lb">仓名称</span><input type="text" id="expRepoName" value="我的仓库"></div>' +
+      '<div class="mono-box" id="expRepoOut" style="margin-top:8px"></div>';
+    const upd = () => {
+      const u = ($('#expRepoUrl') || {}).value || 'https://example.com/config.json';
+      const n = ($('#expRepoName') || {}).value || '我的仓库';
+      $('#expRepoOut').textContent = JSON.stringify({ urls: [{ url: u, name: n }] }, null, 2);
+    };
+    upd();
+    $('#expRepoUrl').addEventListener('input', upd);
+    $('#expRepoName').addEventListener('input', upd);
+  }
+  $('#dialog')._tab = tab;
+  $('#dialog')._json = json;
+}
+
+/* =================================================================
+   11. 模板 / 资源 / 手册渲染
+   ================================================================= */
+function renderTemplates() {
+  $('#tplGrid').innerHTML = TEMPLATES.map(t =>
+    '<div class="tpl">' +
+    '<h4><span>' + esc(t.name) + '</span><em>' + esc(t.badge) + '</em></h4>' +
+    '<p>' + esc(t.desc) + '</p>' +
+    '<div class="chips">' + t.chips.map(c => '<span class="chip">' + esc(c) + '</span>').join('') + '</div>' +
+    '<div class="bf"><button class="btn" data-tplview="' + t.id + '">查看 JSON</button><button class="btn primary" data-tpl="' + t.id + '">载入编辑器</button></div>' +
+    '</div>').join('');
+}
+function loadTemplate(id) {
+  const t = TEMPLATES.find(x => x.id === id);
+  if (!t) return;
+  snap();
+  state.cfg = normalize(clone(t.cfg));
+  state.tpl = t.name;
+  state.sel.idx = -1; state.checked.clear();
+  closeDrawer();
+  switchView('editor');
+  renderAll();
+  toast('已载入模板：' + t.name + '（Ctrl+Z 可撤销）', 'ok', 2600);
+}
+function renderResources() {
+  $('#resWrap').innerHTML = RESOURCES.map(sec =>
+    '<div class="sec-title"><h2>' + esc(sec.title) + '</h2><span class="cnt">' + sec.items.length + '</span><span class="line"></span></div>' +
+    '<div class="hintline" style="margin:-6px 0 10px">' + esc(sec.note) + '</div>' +
+    '<div class="resgrid">' + sec.items.map(it =>
+      '<div class="res"><div class="rt"><b>' + esc(it.name) + '</b><span class="bd ' + it.cls + '">' + esc(it.tag) + '</span></div>' +
+      '<div class="url">' + esc(it.url) + '</div>' +
+      '<div class="ds">' + esc(it.desc) + '</div>' +
+      '<div class="ra"><button data-copy="' + esc(it.url) + '">复制地址</button><button data-open="' + esc(it.url) + '">打开</button>' +
+      (it.url.indexOf('{name}') === -1 ? '<button data-tryfetch="' + esc(it.url) + '">试着拉取</button>' : '') +
+      '</div></div>').join('') + '</div>'
+  ).join('');
+}
+function renderDocs() {
+  let html = DOCS.map((d, i) =>
+    '<details class="docblock"' + (i === 0 ? ' open' : '') + '><summary>' + esc(d.title) + '<span class="n">' + d.rows.length + ' 个字段</span></summary>' +
+    '<div class="body"><table class="doc"><thead><tr><th style="width:120px">字段</th><th style="width:64px">类型</th><th>说明</th><th style="width:230px">示例</th></tr></thead><tbody>' +
+    d.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>').join('') +
+    '</tbody></table></div></details>').join('');
+  html += '<div class="sec-title"><h2>常见问题</h2><span class="line"></span></div>';
+  html += FAQ.map(f => '<div class="faq"><b>' + esc(f[0]) + '</b><p>' + esc(f[1]) + '</p></div>').join('');
+  html += '<div class="sec-title"><h2>四个高频字段速查</h2><span class="line"></span></div>' +
+    '<div class="docblock" style="padding:14px 16px;font-size:12.5px;color:var(--mut);line-height:1.9">' +
+    '<b style="color:#d8e8f7">type（站点）</b>　0 = XML(MacCMS)｜1 = JSON/CMS 直连｜3 = jar 爬虫（api 写 csp_XXX）｜4 = 远程/内置爬虫<br>' +
+    '<b style="color:#d8e8f7">type（解析）</b>　0 = WebView 嗅探｜1 = GET 解析返回直链｜2 = jar Json｜3 = jar Mix｜4 = 超级解析<br>' +
+    '<b style="color:#d8e8f7">playerType</b>　0 = 系统播放器｜1 = IJK｜2 = EXO　（黑屏、只有声音时优先改这里）<br>' +
+    '<b style="color:#d8e8f7">searchable / quickSearch / filterable</b>　依次控制：聚合搜索、下拉快搜、分类筛选，均为 1 开 / 0 关' +
+    '</div>';
+  $('#docWrap').innerHTML = html;
+}
+
+/* =================================================================
+   12. 事件绑定
+   ================================================================= */
+function switchView(v) {
+  state.view = v;
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'view-' + v));
+  if (v === 'source') setSource(JSON.stringify(buildConfig(), null, 2), true);
+}
+
+/* 顶栏 */
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (b) switchView(b.dataset.view);
+});
+$('#btnNew').addEventListener('click', () => {
+  if (!confirm('新建会清空当前配置（可用 Ctrl+Z 撤销），继续？')) return;
+  snap();
+  state.cfg = blankCfg();
+  state.sel.idx = -1; state.checked.clear();
+  closeDrawer(); switchView('editor'); renderAll();
+  toast('已新建空白配置', 'ok');
+});
+$('#btnImport').addEventListener('click', openImport);
+$('#btnExport').addEventListener('click', openExport);
+
+/* 分组 / 搜索 / 校验 */
+$('#groupSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-g]');
+  if (!b) return;
+  state.group = b.dataset.g;
+  state.q = ''; state.typeFilter = '';
+  $('#search').value = ''; $('#typeFilter').value = '';
+  state.checked.clear();
+  closeDrawer();
+  renderGroup();
+});
+$('#search').addEventListener('input', e => { state.q = e.target.value; if (state.group === 'sites') renderSites(); else renderGroup(); });
+$('#typeFilter').addEventListener('change', e => { state.typeFilter = e.target.value; renderSites(); });
+$('#btnAdd').addEventListener('click', () => addItem(state.group));
+$('#btnValidate').addEventListener('click', showValidation);
+$('#valClose').addEventListener('click', () => { $('#valPanel').hidden = true; });
+
+/* 表格交互 */
+$('#tablePanel').addEventListener('click', e => {
+  const t = e.target;
+  if (t.matches('input[data-check]')) {
+    const i = +t.dataset.check;
+    if (t.checked) state.checked.add(i); else state.checked.delete(i);
+    renderGroup();
+    return;
+  }
+  const tg = t.closest('button[data-tg]');
+  if (tg) {
+    const i = +tg.dataset.idx, f = tg.dataset.tg;
+    const obj = state.cfg.sites[i];
+    if (!obj) return;
+    obj[f] = Number(obj[f]) === 1 ? 0 : 1;
+    renderGroup(); renderStats(); autosave();
+    return;
+  }
+  const act = t.closest('button[data-act]');
+  if (act) {
+    const i = +act.dataset.idx, g = state.group;
+    if (act.dataset.act === 'del') delItem(g, i);
+    if (act.dataset.act === 'up') moveItem(g, i, -1);
+    if (act.dataset.act === 'down') moveItem(g, i, 1);
+    if (act.dataset.act === 'dup') dupItem(g, i);
+    return;
+  }
+  const b = t.closest('button[data-bulk]');
+  if (b) { bulk(b.dataset.bulk); return; }
+  const jump = t.closest('button[data-jump]');
+  if (jump) {
+    const p = jump.dataset.jump.split(':');
+    jumpTo(p[0], +p[1]);
+    return;
+  }
+  const row = t.closest('tr[data-idx]');
+  if (row && !t.closest('input')) openDrawer(state.group, +row.dataset.idx);
+});
+
+/* 拖拽排序（站点） */
+$('#tablePanel').addEventListener('dragstart', e => {
+  const tr = e.target.closest('tr[data-idx]');
+  if (!tr || state.group !== 'sites') return;
+  state.dragFrom = +tr.dataset.idx;
+  tr.style.opacity = '.4';
+});
+$('#tablePanel').addEventListener('dragend', e => {
+  const tr = e.target.closest('tr[data-idx]');
+  if (tr) tr.style.opacity = '';
+  $$('#tablePanel tr.drag-over').forEach(x => x.classList.remove('drag-over'));
+});
+$('#tablePanel').addEventListener('dragover', e => {
+  if (state.dragFrom < 0) return;
+  e.preventDefault();
+  const tr = e.target.closest('tr[data-idx]');
+  $$('#tablePanel tr.drag-over').forEach(x => x.classList.remove('drag-over'));
+  if (tr) tr.classList.add('drag-over');
+});
+$('#tablePanel').addEventListener('drop', e => {
+  if (state.dragFrom < 0) return;
+  e.preventDefault();
+  const tr = e.target.closest('tr[data-idx]');
+  if (!tr) { state.dragFrom = -1; return; }
+  const to = +tr.dataset.idx, from = state.dragFrom;
+  state.dragFrom = -1;
+  if (from === to) { renderGroup(); return; }
+  snap();
+  const arr = state.cfg.sites;
+  const [item] = arr.splice(from, 1);
+  arr.splice(to, 0, item);
+  state.sel.idx = -1;
+  renderAll();
+  toast('顺序已调整', 'ok', 1200);
+});
+
+/* 全局设置 */
+$('#globalPanel').addEventListener('input', e => {
+  const gf = e.target.dataset.gf;
+  if (gf) { state.cfg[gf] = e.target.value; renderStats(); autosave(); return; }
+  const jk = e.target.dataset.jsonkey;
+  if (jk) {
+    const txtv = e.target.value.trim();
+    const stat = $('#globalPanel').querySelector('[data-jsonstat="' + jk + '"]');
+    if (!txtv) {
+      state.cfg[jk] = [];
+      e.target.classList.remove('bad');
+      if (stat) { stat.textContent = '已清空，导出时不会写入该字段'; stat.className = 'hintline ok'; }
+      renderStats(); autosave(); return;
+    }
+    try {
+      const v = JSON.parse(txtv);
+      if (!Array.isArray(v)) throw new Error('必须是数组');
+      state.cfg[jk] = v;
+      e.target.classList.remove('bad');
+      if (stat) { stat.textContent = '✓ 合法 JSON 数组 · ' + v.length + ' 项'; stat.className = 'hintline ok'; }
+      renderStats(); autosave();
+    } catch (err) {
+      e.target.classList.add('bad');
+      if (stat) { stat.textContent = '✗ ' + err.message; stat.className = 'hintline bad'; }
+    }
+  }
+});
+
+/* 抽屉 */
+$('#drClose').addEventListener('click', closeDrawer);
+$('#drBody').addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.json) return;
+  if (el.dataset.flag) { writeParseFlag(el); return; }
+  if (el.dataset.f) writeField(el);
+});
+$('#drBody').addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.json) { writeJson(el); return; }
+  if (el.matches('select[data-f]') || el.type === 'checkbox') {
+    if (el.dataset.flag) writeParseFlag(el); else if (el.dataset.f) writeField(el);
+  }
+});
+$('#drFoot').addEventListener('click', e => {
+  const b = e.target.closest('button[data-dact]');
+  if (!b) return;
+  const g = state.sel.g, i = state.sel.idx, act = b.dataset.dact;
+  if (act === 'del') delItem(g, i);
+  if (act === 'up') moveItem(g, i, -1);
+  if (act === 'down') moveItem(g, i, 1);
+  if (act === 'dup') dupItem(g, i);
+});
+
+/* 源码 */
+$('#srcTA').addEventListener('input', () => {
+  state.srcDirty = true;
+  $('#srcErr').className = 'srcerr';
+  syncSource();
+});
+$('#codewrap').addEventListener('scroll', () => {
+  $('#gutter').scrollTop = $('#codewrap').scrollTop;
+});
+$('#codewrap').addEventListener('keydown', e => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target;
+    const s = ta.selectionStart, en = ta.selectionEnd;
+    ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(en);
+    ta.selectionStart = ta.selectionEnd = s + 2;
+    state.srcDirty = true; syncSource();
+  }
+});
+$('#srcRefresh').addEventListener('click', () => {
+  if (state.srcDirty && !confirm('源码有未应用的修改，刷新会丢失，继续？')) return;
+  setSource(JSON.stringify(buildConfig(), null, 2), true);
+  toast('已从当前配置刷新', 'ok', 1400);
+});
+$('#srcApply').addEventListener('click', applySource);
+$('#srcFormat').addEventListener('click', () => {
+  const r = tryParseJSON($('#srcTA').value);
+  if (!r.ok) { sourceError(r.err, $('#srcTA').value); return toast('先修正语法错误', 'err'); }
+  setSource(JSON.stringify(r.data, null, 2), true);
+  toast('已格式化', 'ok', 1200);
+});
+$('#srcMin').addEventListener('click', () => {
+  const r = tryParseJSON($('#srcTA').value);
+  if (!r.ok) { sourceError(r.err, $('#srcTA').value); return toast('先修正语法错误', 'err'); }
+  setSource(JSON.stringify(r.data), true);
+  toast('已压缩', 'ok', 1200);
+});
+$('#srcCopy').addEventListener('click', () => copyText($('#srcTA').value));
+
+/* 模板 */
+$('#tplGrid').addEventListener('click', e => {
+  const v = e.target.closest('button[data-tplview]');
+  if (v) {
+    const t = TEMPLATES.find(x => x.id === v.dataset.tplview);
+    openModal(t.name, '<div class="mono-box">' + esc(JSON.stringify(t.cfg, null, 2)) + '</div>',
+      '<button class="btn ghost" data-close="1">关闭</button><button class="btn" data-copy="' + esc(JSON.stringify(t.cfg, null, 2)).replace(/"/g, '&quot;') + '">复制</button><button class="btn primary" data-tpl="' + t.id + '">载入编辑器</button>');
+    return;
+  }
+  const l = e.target.closest('button[data-tpl]');
+  if (l) { closeModal(); loadTemplate(l.dataset.tpl); }
+});
+
+/* 资源 / 文档 通用点击 */
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { copyText(c.dataset.copy); return; }
+  const o = e.target.closest('[data-open]');
+  if (o) { window.open(o.dataset.open, '_blank', 'noopener'); return; }
+  const cu = e.target.closest('[data-copyurl]');
+  if (cu) { copyText(cu.dataset.copyurl); return; }
+  const tf = e.target.closest('[data-tryfetch]');
+  if (tf) {
+    const u = tf.dataset.tryfetch;
+    toast('正在拉取…', '', 1200);
+    fetchWithTimeout(u, 9000).then(t => {
+      const r = detectPayload(t);
+      if (r.error) return toast('拉取到内容但不是配置：' + r.error, 'err', 3600);
+      if (r.data && r.data.urls) { openRepoPicker(r.data.urls); return; }
+      snap();
+      state.cfg = normalize(r.data);
+      state.sel.idx = -1; switchView('editor'); renderAll();
+      toast('拉取成功：' + state.cfg.sites.length + ' 个站点，已载入编辑器', 'ok', 3000);
+    }).catch(err => toast('拉取失败（多为跨域限制）：' + err.message, 'err', 4000));
+    return;
+  }
+  const rp = e.target.closest('[data-repo]');
+  if (rp) {
+    const items = $('#dialog')._repos || [];
+    const it = items[+rp.dataset.repo];
+    if (!it) return;
+    toast('正在拉取仓…', '', 1200);
+    fetchWithTimeout(it.url, 9000).then(t => {
+      const r = detectPayload(t);
+      if (r.error) return toast('该仓内容不是配置：' + r.error, 'err', 3600);
+      snap();
+      state.cfg = normalize(r.data);
+      state.sel.idx = -1; closeModal(); switchView('editor'); renderAll();
+      toast('已载入仓：' + state.cfg.sites.length + ' 个站点', 'ok', 2600);
+    }).catch(err => toast('拉取失败（跨域或地址失效）：' + err.message, 'err', 4000));
+  }
+});
+
+/* 弹窗内部 */
+$('#modal').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { closeModal(); return; }
+  const itab = e.target.closest('#impTabs button');
+  if (itab) { renderImportPane(itab.dataset.itab); return; }
+  if (e.target.id === 'impGo') { doImport(); return; }
+  const etab = e.target.closest('#expTabs button');
+  if (etab) { renderExportPane(etab.dataset.etab); return; }
+  if (e.target.id === 'keepRepo') {
+    snap();
+    state.cfg = normalize({ urls: ($('#dialog')._repos || []).map(r => ({ url: r.url, name: r.name })) });
+    state.sel.idx = -1; closeModal(); switchView('editor'); renderAll();
+    toast('已保存为多仓索引', 'ok');
+    return;
+  }
+  if (e.target.id === 'expCopy') {
+    const tab = ($('#dialog')._tab) || 'json';
+    if (tab === 'json') copyText(($('#dialog')._json) || '{}');
+    else if (tab === 'b64') copyText(b64encode(($('#dialog')._json) || '{}'));
+    else copyText($('#expRepoOut').textContent);
+    return;
+  }
+  if (e.target.id === 'expDl') {
+    const json = ($('#dialog')._json) || JSON.stringify(buildConfig(), null, 2);
+    download('config.json', json);
+    toast('已下载 config.json', 'ok');
+    return;
+  }
+});
+$('#modal').addEventListener('change', e => {
+  if (e.target.id === 'impFile') {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const r = detectPayload(rd.result);
+      if (r.error) return toast('文件内容无法识别：' + r.error, 'err', 3600);
+      const mode = ($('#dialog').querySelector('input[name="impmode"]:checked') || {}).value || 'replace';
+      finishImport(r, mode);
+    };
+    rd.readAsText(f, 'utf-8');
+  }
+});
+
+/* 快捷键 */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDrawer(); return; }
+  const meta = e.ctrlKey || e.metaKey;
+  if (meta && e.key.toLowerCase() === 's') { e.preventDefault(); openExport(); return; }
+  if (meta && e.key.toLowerCase() === 'z') {
+    const tag = (document.activeElement || {}).tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    e.preventDefault(); e.shiftKey ? redo() : undo(); return;
+  }
+});
+
+/* =================================================================
+   13. 启动
+   ================================================================= */
+function boot() {
+  renderTemplates();
+  renderResources();
+  renderDocs();
+  let restored = null;
+  try { restored = JSON.parse(localStorage.getItem(LSKEY) || 'null'); } catch (e) { }
+  if (restored && restored.cfg) {
+    state.cfg = normalize(restored.cfg);
+    state.group = restored.group || 'sites';
+    state.tpl = restored.tpl || '';
+    renderGroup();
+    renderAll();
+    toast('已恢复上次编辑的配置（' + state.cfg.sites.length + ' 个站点）', '', 2600);
+  } else {
+    state.cfg = normalize(clone(TEMPLATES[0].cfg));
+    state.tpl = TEMPLATES[0].name;
+    renderAll();
+  }
+  syncSource();
+}
+boot();
+</script>
+</body>
+</html>
