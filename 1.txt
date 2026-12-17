@@ -1,38 +1,11 @@
 {
     "spider": "",
-    "sites": [
-        {
-            "key": "naixiang",
-            "name": "奶香香资源",
-            "type": 1,
-            "api": "https://naixxzy.com/api.php/provide/vod/at/json/",
-            "searchable": 0,
-            "quickSearch": 1,
-            "filterable": 1
-        },
+    "sites": [   
         {
             "key": "maoyan",
             "name": "猫眼资源",
             "type": 1,
             "api": "https://api.maoyanapi.top/api.php/provide/vod/",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "yutu",
-            "name": "玉兔资源",
-            "type": 1,
-            "api": "https://apiyutu.com/api.php/provide/vod/at/json/",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "heinai",
-            "name": "黑料资源",
-            "type": 1,
-            "api": "https://www.heiliaozyapi.com/api.php/provide/vod/at/json/",
             "searchable": 1,
             "quickSearch": 1,
             "filterable": 1
@@ -61,15 +34,6 @@
             "type": 1,
             "api": "https://api.okzyw.net/api.php/provide/vod/",
             "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "aosika",
-            "name": "奥斯卡资源",
-            "type": 1,
-            "api": "https://aosikazy.com/api.php/provide/vod/at/json/",
-            "searchable": 0,
             "quickSearch": 1,
             "filterable": 1
         },
@@ -142,6 +106,42 @@
             "type": 1,
             "api": "https://360zyzz.com/api.php/provide/vod/at/json",
             "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+        {
+            "key": "naixiang",
+            "name": "奶香香资源",
+            "type": 1,
+            "api": "https://naixxzy.com/api.php/provide/vod/at/json/",
+            "searchable": 0,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+        {
+            "key": "yutu",
+            "name": "玉兔资源",
+            "type": 1,
+            "api": "https://apiyutu.com/api.php/provide/vod/at/json/",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+         {
+            "key": "heinai",
+            "name": "黑料资源",
+            "type": 1,
+            "api": "https://www.heiliaozyapi.com/api.php/provide/vod/at/json/",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        },
+         {
+            "key": "aosika",
+            "name": "奥斯卡资源",
+            "type": 1,
+            "api": "https://aosikazy.com/api.php/provide/vod/at/json/",
+            "searchable": 0,
             "quickSearch": 1,
             "filterable": 1
         }
