@@ -10,3 +10,6 @@
 * https://super.playr.top/?url=
 * https://json.fongmi.cc/web?url=
 
+* https://github.com/lubin776/tvbox-api-backup
+* https://github.com/thevip001/tvbox-agg
+
