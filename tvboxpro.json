@@ -72,7 +72,7 @@
       "quickSearch": 1,
       "filterable": 1
     },
-  {
+    {
       "key": "hongniu",
       "name": "🍀红牛资源",
       "type": 1,
@@ -81,12 +81,15 @@
       "quickSearch": 1,
       "filterable": 1
     },
-
-
-
-
-
-    
+    {
+      "key": "sanliuling",
+      "name": "🍀360资源",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
     {
       "key": "ds05",
       "name": "🍀都司资源",
@@ -132,17 +135,6 @@
       "quickSearch": 1,
       "filterable": 1
     },
-    
-    {
-      "key": "sanliuling",
-      "name": "🍀360资源",
-      "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    
     {
       "key": "wolong2",
       "name": "🍀卧龙采集",
@@ -166,15 +158,6 @@
       "name": "🍀天涯海角",
       "type": 1,
       "api": "https://tyyszyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "uku88",
-      "name": "🍀U酷资源88",
-      "type": 1,
-      "api": "https://api.ukuapi88.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -279,16 +262,6 @@
       "filterable": 1
     },
     {
-      "key": "subo",
-      "name": "🍀速博资源",
-      "type": 1,
-      "api": "https://subocaiji.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    
-    {
       "key": "shandian",
       "name": "🍀閃電资源",
       "type": 1,
@@ -305,9 +278,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
-    },
-
-    
+    }, 
     {
       "key": "suonisd",
       "name": "🍀索尼-闪电",
