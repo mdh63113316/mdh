@@ -63,6 +63,27 @@
       "quickSearch": 1,
       "filterable": 1
     },
+    {
+      "key": "hongniu3",
+      "name": "🍀红牛资源3",
+      "type": 1,
+      "api": "https://www.hongniuzy3.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+  {
+      "key": "hongniu",
+      "name": "🍀红牛资源",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+
+
+
 
 
     
@@ -89,15 +110,6 @@
       "name": "🍀最大资源",
       "type": 1,
       "api": "https://api.zuidapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "baiduyun",
-      "name": "🍀百度云资源",
-      "type": 1,
-      "api": "https://api.apibdzy.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -132,33 +144,6 @@
     },
     
     {
-      "key": "hongniu",
-      "name": "🍀红牛资源",
-      "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "guangsu",
-      "name": "🍀光速资源",
-      "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "feifancj2",
-      "name": "🍀非凡采集HTTPS",
-      "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "wolong2",
       "name": "🍀卧龙采集",
       "type": 1,
@@ -181,15 +166,6 @@
       "name": "🍀天涯海角",
       "type": 1,
       "api": "https://tyyszyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "guangsu2",
-      "name": "🍀光速HTTP",
-      "type": 1,
-      "api": "http://api.guangsuapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -331,15 +307,7 @@
       "filterable": 1
     },
 
-    {
-      "key": "hongniu3",
-      "name": "🍀红牛资源3",
-      "type": 1,
-      "api": "https://www.hongniuzy3.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
+    
     {
       "key": "suonisd",
       "name": "🍀索尼-闪电",
