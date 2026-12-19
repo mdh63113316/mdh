@@ -1,35 +1,27 @@
 {
   "spider": "",
-  "logo": "https://mpimg.cn/down.php/7c35e9376677a03556efe5193bf23cec.jpg",
-  "lives": [
-    {
-      "name": "Guovin",
-      "type": 0,
-      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
-    }
-  ],
   "sites": [
     {
-      "key": "ruyi",
-      "name": "🍀如意资源",
+      "key": "xingguang4k",
+      "name": "🔥4K·星光",
       "type": 1,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod",
+      "api": "https://xkykmovie.com/api/maccms",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "jiangyu",
-      "name": "🍀鲸鱼资源",
+      "key": "juliang",
+      "name": "🔥大而全·巨量",
       "type": 1,
-      "api": "https://jyzyapi.com/provide/vod",
+      "api": "https://api.juliang.live/api/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
       "key": "jinying",
-      "name": "🍀金鹰点播",
+      "name": "⚡金鹰",
       "type": 1,
       "api": "https://jinyingzy.com/api.php/provide/vod",
       "searchable": 1,
@@ -37,35 +29,8 @@
       "filterable": 1
     },
     {
-      "key": "modu",
-      "name": "🍀魔都资源",
-      "type": 1,
-      "api": "https://www.mdzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "modudongman",
-      "name": "🍀魔都动漫",
-      "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "huya",
-      "name": "🍀虎牙资源",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "hongniu3",
-      "name": "🍀红牛资源3",
+      "key": "hn3",
+      "name": "⚡红牛C线",
       "type": 1,
       "api": "https://www.hongniuzy3.com/api.php/provide/vod",
       "searchable": 1,
@@ -73,8 +38,8 @@
       "filterable": 1
     },
     {
-      "key": "hongniu",
-      "name": "🍀红牛资源",
+      "key": "hn2",
+      "name": "⚡红牛B线",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod",
       "searchable": 1,
@@ -82,26 +47,17 @@
       "filterable": 1
     },
     {
-      "key": "sanliuling",
-      "name": "🍀360资源",
+      "key": "jy",
+      "name": "⚡鲸鱼",
       "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod",
+      "api": "https://jyzyapi.com/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "zuida",
-      "name": "🍀最大资源",
-      "type": 1,
-      "api": "https://api.zuidapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "wujin2",
-      "name": "🍀无尽ME",
+      "key": "wujinme",
+      "name": "⚡无尽ME",
       "type": 1,
       "api": "https://api.wujinapi.me/api.php/provide/vod",
       "searchable": 1,
@@ -109,8 +65,188 @@
       "filterable": 1
     },
     {
+      "key": "modu_anime",
+      "name": "🎬动漫·魔都",
+      "type": 1,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "modu",
+      "name": "⚡魔都",
+      "type": 1,
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "ikun",
+      "name": "⚡ikun",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "wujin",
+      "name": "⚡无尽",
+      "type": 1,
+      "api": "https://api.wujinapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zuid",
+      "name": "⚡最大",
+      "type": 1,
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "huya",
+      "name": "⚡虎牙",
+      "type": 1,
+      "api": "https://www.huyaapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "ruyi",
+      "name": "⚡如意",
+      "type": 1,
+      "api": "https://cj.rycjapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "yutu",
+      "name": "⚡玉兔",
+      "type": 1,
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "xigua",
+      "name": "⚡西瓜",
+      "type": 1,
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "dytt",
+      "name": "🌈电影天堂",
+      "type": 1,
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "ffzy2",
+      "name": "🌈非凡B线",
+      "type": 1,
+      "api": "http://ffzy.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "ffzy",
+      "name": "🌈非凡A线",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "sony",
+      "name": "🌈索尼",
+      "type": 1,
+      "api": "https://suoniapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "gs",
+      "name": "🌈光速",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "tianya",
+      "name": "🌈天涯",
+      "type": 1,
+      "api": "https://tyyszy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "baidu",
+      "name": "🌈百度",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "jisu",
+      "name": "🌈极速",
+      "type": 1,
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "xinlang",
+      "name": "🌈新浪",
+      "type": 1,
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "shandian",
+      "name": "🌈闪电",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "kuaiche",
+      "name": "🌈快车",
+      "type": 1,
+      "api": "https://caiji.kuaichezy.org/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "yaya",
-      "name": "🍀丫丫点播",
+      "name": "🌈丫丫",
       "type": 1,
       "api": "https://cj.yayazy.net/api.php/provide/vod",
       "searchable": 1,
@@ -118,35 +254,26 @@
       "filterable": 1
     },
     {
-      "key": "zuidame",
-      "name": "🍀最大点播",
+      "key": "haohua",
+      "name": "🌈豪华",
       "type": 1,
-      "api": "http://zuidazy.me/api.php/provide/vod",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "niuniu",
-      "name": "🍀牛牛点播",
+      "key": "zy360",
+      "name": "🌈360",
       "type": 1,
-      "api": "https://api.niuniuzy.me/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "maotai",
-      "name": "🍀茅台资源",
-      "type": 1,
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "api": "https://360zy.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
       "key": "yinghua",
-      "name": "🍀樱花资源",
+      "name": "🌈樱花",
       "type": 1,
       "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "searchable": 1,
@@ -154,144 +281,83 @@
       "filterable": 1
     },
     {
-      "key": "bubugao",
-      "name": "🍀步步高资源",
+      "key": "uku",
+      "name": "🌈优酷",
       "type": 1,
-      "api": "https://api.yparse.com/api/json",
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "shandian",
-      "name": "🍀閃電资源",
+      "key": "jianan",
+      "name": "📺大合集·建安",
       "type": 1,
-      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "maotai",
+      "name": "🌈茅台",
+      "type": 1,
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     }
   ],
-  "parses":[
+  "lives": [
     {
-      "name":"Web聚合",
-      "type":3,
-      "url":"Web"
+      "name": "📺央视+卫视·260频道",
+      "type": 0,
+      "url": "https://aka.doubaocdn.com/s/Fl1TJD4d89"
     },
     {
-      "name":"-咸鱼-",
-      "type":0,
-      "url":"https://jx.xymp4.cc/?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.3124.68"
+      "name": "📺公共源·iptv-org",
+      "type": 0,
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u"
+    }
+  ],
+  "parses": [
+    {
+      "name": "Web聚合",
+      "type": 3,
+      "url": "Web"
+    },
+    {
+      "name": "-咸鱼-",
+      "type": 0,
+      "url": "https://jx.xymp4.cc/?url=",
+      "ext": {
+        "header": {
+          "user-agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
         }
       }
     },
     {
-      "name":"-虾米-",
-      "type":0,
-      "url":"https://jx.xmflv.com/?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36 Edg/110.0.1587.57"
+      "name": "-虾米-",
+      "type": 0,
+      "url": "https://jx.xmflv.com/?url=",
+      "ext": {
+        "header": {
+          "user-agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
         }
       }
     },
     {
-      "name":"-咸鱼-",
-      "type":0,
-      "url":"https://jx.xymp4.cc/?url=",
-      "ext":{
-        "flag":[
-          "qq",
-          "腾讯",
-          "qiyi",
-          "爱奇艺",
-          "奇艺",
-          "youku",
-          "优酷",
-          "mgtv",
-          "芒果",
-          "letv",
-          "乐视",
-          "pptv",
-          "PPTV",
-          "sohu",
-          "bilibili",
-          "哔哩哔哩",
-          "哔哩"
-        ],
-        "ext":{
-          "header":{
-            "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36",
-            "referer":"https://jx.xyflv.cc/"
-          }
-        }
-      }
-    },
-    {
-      "name":"-淘片-",
-      "type":0,
-      "url":"https://jx.yparse.com/index.php?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-        }
-      }
-    },
-    {
-      "name":"-冰豆-",
-      "type":0,
-      "url":"https://bd.jx.cn/?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-        }
-      }
-    },
-    {
-      "name":"-77解析-",
-      "type":0,
-      "url":"https://jx.77flv.cc/?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-        }
-      }
-    },
-    {
-      "name":"-zui-",
-      "type":0,
-      "url":"https://jx.zui.cm/?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-        }
-      }
-    },
-    {
-      "name":"-盘古-",
-      "type":0,
-      "url":"https://www.playm3u8.cn/jiexi.php?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
-        }
-      }
-    },
-    {
-      "name":"-夜幕-",
-      "type":0,
-      "url":"https://yemu.xyz/?url=",
-      "ext":{
-        "header":{
-          "user-agent":"Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
+      "name": "-爱豆-",
+      "type": 0,
+      "url": "https://jx.aidouer.net/?url=",
+      "ext": {
+        "header": {
+          "user-agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
         }
       }
     }
   ],
-  "flags":[
+  "flags": [
     "youku",
     "qq",
     "iqiyi",
@@ -305,65 +371,227 @@
     "bilibili",
     "renrenmi"
   ],
-  "rules":[
+  "ijk": [
     {
-      "host":"www.iesdouyin.com",
-      "rule":[
+      "group": "软解码",
+      "options": [
+        {
+          "category": 4,
+          "name": "opensles",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "overlay-format",
+          "value": "842225234"
+        },
+        {
+          "category": 4,
+          "name": "framedrop",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "soundtouch",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "start-on-prepared",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "http-detect-range-support",
+          "value": "0"
+        },
+        {
+          "category": 1,
+          "name": "fflags",
+          "value": "fastseek"
+        },
+        {
+          "category": 2,
+          "name": "skip_loop_filter",
+          "value": "48"
+        },
+        {
+          "category": 4,
+          "name": "reconnect",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "enable-accurate-seek",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-auto-rotate",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-handle-resolution-change",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-hevc",
+          "value": "0"
+        },
+        {
+          "category": 1,
+          "name": "dns_cache_timeout",
+          "value": "600000000"
+        }
+      ]
+    },
+    {
+      "group": "硬解码",
+      "options": [
+        {
+          "category": 4,
+          "name": "opensles",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "overlay-format",
+          "value": "842225234"
+        },
+        {
+          "category": 4,
+          "name": "framedrop",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "soundtouch",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "start-on-prepared",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "http-detect-range-support",
+          "value": "0"
+        },
+        {
+          "category": 1,
+          "name": "fflags",
+          "value": "fastseek"
+        },
+        {
+          "category": 2,
+          "name": "skip_loop_filter",
+          "value": "48"
+        },
+        {
+          "category": 4,
+          "name": "reconnect",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "enable-accurate-seek",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-auto-rotate",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-handle-resolution-change",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-hevc",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "dns_cache_timeout",
+          "value": "600000000"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "host": "www.iesdouyin.com",
+      "rule": [
         "playwm/?video_id="
       ]
     },
     {
-      "host":"www.ysgc.vip",
-      "rule":[
+      "host": "www.ysgc.vip",
+      "rule": [
         "getm3u8?url=http"
       ]
     },
     {
-      "host":"v.douyin.com",
-      "rule":[
+      "host": "v.douyin.com",
+      "rule": [
         "playwm/?video_id="
       ]
     },
     {
-      "host":"dyxs20.com",
-      "rule":[
+      "host": "dyxs20.com",
+      "rule": [
         ".m3u8"
       ]
     },
     {
-      "host":"www.agemys.cc",
-      "rule":[
+      "host": "www.agemys.cc",
+      "rule": [
         "cdn-tos",
         "obj/tos-cn"
       ]
     },
     {
-      "host":"www.sharenice.net",
-      "rule":[
+      "host": "www.sharenice.net",
+      "rule": [
         "http.*?/play.{0,3}\\?[^url]{2,8}=.*",
         "qianpailive.com",
         "vid="
       ]
     },
     {
-      "name":"暴风",
-      "hosts":[
+      "name": "暴风",
+      "hosts": [
         "bfzy",
         "bfbfvip",
         "bfengbf"
       ],
-      "regex":[
+      "regex": [
         "#EXTINF.*?\\s+.*?adjump.*?\\.ts"
       ]
     },
     {
-      "name":"量子",
-      "hosts":[
+      "name": "量子",
+      "hosts": [
         "vip.lz",
         "hd.lz",
         ".cdnlz"
       ],
-      "regex":[
+      "regex": [
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:7\\.166667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXTINF.*?\\s+.*?08646.*?\\.ts",
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF.*?6\\.667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
@@ -374,14 +602,14 @@
       ]
     },
     {
-      "name":"非凡",
-      "hosts":[
+      "name": "非凡",
+      "hosts": [
         "vip.ffzy",
         "hd.ffzy",
         "super.ffzy",
         "cachem3u8.2s0"
       ],
-      "regex":[
+      "regex": [
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.400000,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.666667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXTINF.*?\\s+.*?1171(057).*?\\.ts",
@@ -392,42 +620,42 @@
       ]
     },
     {
-      "name":"索尼",
-      "hosts":[
+      "name": "索尼",
+      "hosts": [
         "suonizy"
       ],
-      "regex":[
+      "regex": [
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:1\\.000000,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXTINF.*?\\s+.*?p1ayer.*?\\.ts",
         "#EXTINF.*?\\s+.*?\\/video\\/original.*?\\.ts"
       ]
     },
     {
-      "name":"快看",
-      "hosts":[
+      "name": "快看",
+      "hosts": [
         "kuaikan"
       ],
-      "regex":[
+      "regex": [
         "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:5,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:2\\.4,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXT-X-KEY:METHOD=NONE\\r*\\n*#EXTINF:1\\.467,[\\s\\S]*?#EXT-X-DISCONTINUITY"
       ]
     },
     {
-      "name":"leshiyun",
-      "hosts":[
+      "name": "leshiyun",
+      "hosts": [
         "leshiyuncdn"
       ],
-      "regex":[
+      "regex": [
         "15.92"
       ]
     },
     {
-      "name":"看影网",
-      "hosts":[
+      "name": "看影网",
+      "hosts": [
         "fentvoss"
       ],
-      "regex":[
+      "regex": [
         "38.68",
         "38.12",
         "38.80",
@@ -441,63 +669,63 @@
       ]
     },
     {
-      "name":"1080zyk",
-      "hosts":[
+      "name": "1080zyk",
+      "hosts": [
         "high24-playback",
         "high20-playback",
         "yzzy.play",
         "yzzy-dy"
       ],
-      "regex":[
+      "regex": [
         "16.63",
         "17.66"
       ]
     },
     {
-      "name":"ikun",
-      "hosts":[
+      "name": "ikun",
+      "hosts": [
         "bfikuncdn"
       ],
-      "regex":[
+      "regex": [
         "#EXTINF.*?\\s+.*?XR8pDxQk.*?\\.ts",
         "#EXTINF.*?\\s+.*?p5XQill8.*?\\.ts"
       ]
     },
     {
-      "name":"黑木耳hmr",
-      "hosts":[
+      "name": "黑木耳hmr",
+      "hosts": [
         "hmrvideo"
       ],
-      "regex":[
+      "regex": [
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:3\\.366667,[\\s\\S]*?#EXT-X-DISCONTINUITY"
       ]
     },
     {
-      "name":"ryplay",
-      "hosts":[
+      "name": "ryplay",
+      "hosts": [
         "cdn.ryplay"
       ],
-      "regex":[
+      "regex": [
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.633333,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:8\\.333333,[\\s\\S].*?\\.ts",
         "#EXTINF:2\\.933333,[\\s\\S].*?\\.ts"
       ]
     },
     {
-      "name":"555DM",
-      "hosts":[
+      "name": "555DM",
+      "hosts": [
         "cqxfjz"
       ],
-      "regex":[
+      "regex": [
         "10.56"
       ]
     },
     {
-      "name":"海外看",
-      "hosts":[
+      "name": "海外看",
+      "hosts": [
         "haiwaikan"
       ],
-      "regex":[
+      "regex": [
         "10.0099",
         "10.3333",
         "16.0599",
@@ -506,11 +734,11 @@
       ]
     },
     {
-      "name":"磁力广告",
-      "hosts":[
+      "name": "磁力广告",
+      "hosts": [
         "magnet"
       ],
-      "regex":[
+      "regex": [
         "更多",
         "社 區",
         "x u u",
@@ -530,11 +758,11 @@
       ]
     },
     {
-      "name":"通用-广告片段过滤",
-      "hosts":[
+      "name": "通用-广告片段过滤",
+      "hosts": [
         "*"
       ],
-      "regex":[
+      "regex": [
         "#EXTINF:\\s*([0-4]\\.\\d+|5\\.0),.*?(ad|promo|preroll|midroll|postroll)",
         "#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*adjump",
         ".*popads\\.net.*",
@@ -542,11 +770,11 @@
       ]
     },
     {
-      "name":"通用-广告域名拦截",
-      "hosts":[
+      "name": "通用-广告域名拦截",
+      "hosts": [
         "*"
       ],
-      "regex":[
+      "regex": [
         ".*googlesyndication\\.com.*",
         ".*propellerads\\.com.*",
         ".*adnxs\\.com.*",
@@ -554,169 +782,7 @@
       ]
     }
   ],
-  "ijk":[
-    {
-      "group":"软解码",
-      "options":[
-        {
-          "category":4,
-          "name":"opensles",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"overlay-format",
-          "value":"842225234"
-        },
-        {
-          "category":4,
-          "name":"framedrop",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"soundtouch",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"start-on-prepared",
-          "value":"1"
-        },
-        {
-          "category":1,
-          "name":"http-detect-range-support",
-          "value":"0"
-        },
-        {
-          "category":1,
-          "name":"fflags",
-          "value":"fastseek"
-        },
-        {
-          "category":2,
-          "name":"skip_loop_filter",
-          "value":"48"
-        },
-        {
-          "category":4,
-          "name":"reconnect",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"enable-accurate-seek",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"mediacodec",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"mediacodec-auto-rotate",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"mediacodec-handle-resolution-change",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"mediacodec-hevc",
-          "value":"0"
-        },
-        {
-          "category":1,
-          "name":"dns_cache_timeout",
-          "value":"600000000"
-        }
-      ]
-    },
-    {
-      "group":"硬解码",
-      "options":[
-        {
-          "category":4,
-          "name":"opensles",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"overlay-format",
-          "value":"842225234"
-        },
-        {
-          "category":4,
-          "name":"framedrop",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"soundtouch",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"start-on-prepared",
-          "value":"1"
-        },
-        {
-          "category":1,
-          "name":"http-detect-range-support",
-          "value":"0"
-        },
-        {
-          "category":1,
-          "name":"fflags",
-          "value":"fastseek"
-        },
-        {
-          "category":2,
-          "name":"skip_loop_filter",
-          "value":"48"
-        },
-        {
-          "category":4,
-          "name":"reconnect",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"enable-accurate-seek",
-          "value":"0"
-        },
-        {
-          "category":4,
-          "name":"mediacodec",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"mediacodec-auto-rotate",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"mediacodec-handle-resolution-change",
-          "value":"1"
-        },
-        {
-          "category":4,
-          "name":"mediacodec-hevc",
-          "value":"1"
-        },
-        {
-          "category":1,
-          "name":"dns_cache_timeout",
-          "value":"600000000"
-        }
-      ]
-    }
-  ],
-  "ads":[
+  "ads": [
     "adnxs.com",
     "adsafeprotected.com",
     "ae01.alicdn.com",
@@ -783,9 +849,9 @@
     "z7.cnzz.com",
     "z8.cnzz.com"
   ],
-  "adblock":{
-    "page":{
-      "remove_elements":[
+  "adblock": {
+    "page": {
+      "remove_elements": [
         "iframe[src*='ads']",
         "iframe[src*='pop']",
         "div.ad",
@@ -806,7 +872,7 @@
         "script[src*='googletag']",
         "script[src*='doubleclick']"
       ],
-      "block_url_keywords":[
+      "block_url_keywords": [
         "doubleclick.net",
         "googlesyndication.com",
         "googletagmanager.com",
@@ -823,7 +889,7 @@
         "ppl.xunzhuo123.com",
         "qiu.xixiqiu.com"
       ],
-      "block_url_regex":[
+      "block_url_regex": [
         ".*\\.cnzz\\..*",
         ".*popads\\.net.*",
         ".*googlesyndication.*",
@@ -831,8 +897,8 @@
         ".*propellerads\\.com.*"
       ]
     },
-    "stream":{
-      "drop_segments_keywords":[
+    "stream": {
+      "drop_segments_keywords": [
         "ad",
         "ads",
         "promo",
@@ -844,17 +910,17 @@
         "adbreak",
         "adpod"
       ],
-      "drop_segments_regex":[
+      "drop_segments_regex": [
         "#EXTINF:\\s*([0-4]\\.\\d+|5\\.0),.*?(ad|promo|popup|preroll)",
         "#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*adjump",
         "#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*p1ayer",
         "#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*08646.*?\\.ts",
         "#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*1171.*?\\.ts"
       ],
-      "min_duration":5.0
+      "min_duration": 5.0
     },
-    "headers":{
-      "block_request_domains":[
+    "headers": {
+      "block_request_domains": [
         "doubleclick.net",
         "googletagmanager.com",
         "googlesyndication.com",
@@ -867,13 +933,39 @@
         "adnxs.com",
         "adsafeprotected.com"
       ],
-      "inject_headers":{
-        "X-Requested-With":"tvbox",
-        "Accept-Language":"zh-CN,zh;q=0.9,en;q=0.8"
+      "inject_headers": {
+        "X-Requested-With": "tvbox",
+        "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"
       }
     },
-    "enabled":true,
-    "debug":false,
-    "version":"1.0-global"
-  }
+    "enabled": true,
+    "debug": false,
+    "version": "1.0-global"
+  },
+  "doh": [
+    {
+      "name": "腾讯DoH",
+      "url": "https://doh.pub/dns-query",
+      "ips": [
+        "1.12.12.12",
+        "120.53.53.53"
+      ]
+    },
+    {
+      "name": "阿里DoH",
+      "url": "https://dns.alidns.com/dns-query",
+      "ips": [
+        "223.5.5.5",
+        "223.6.6.6"
+      ]
+    },
+    {
+      "name": "360DoH",
+      "url": "https://doh.360.cn/dns-query",
+      "ips": [
+        "101.226.4.6",
+        "218.30.118.6"
+      ]
+    }
+  ]
 }
