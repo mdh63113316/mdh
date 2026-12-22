@@ -1,16 +1,20 @@
 {
   "urls": [
     {
-      "name": "📤小盒子",
-      "url": "http://xhztv.top/xhz"
+      "name": "🍚饭太硬",
+      "url": "http://www.饭太硬.cc/tv"
     },
     {
       "name": "🐟 摸 鱼",
       "url": "http://www.y456y.com"
     },
     {
-      "name": "🍚饭太硬",
-      "url": "http://www.饭太硬.cc/tv"
+      "name": "📦宝盒",
+      "url": "http://宝盒接口.top"
+    },
+    {
+      "name": "🎶讴歌",
+      "url": "https://play.iptv365.org/欧歌/api.json"
     },
     {
       "name": "🐯小虎斑",
@@ -25,6 +29,10 @@
       "url": "https://9877.kstore.space/sun.json"
     },
     {
+      "name": "📤小盒子",
+      "url": "http://xhztv.top/xhz"
+    },
+    {
       "name": "㊙️小米",
       "url": "https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json"
     },
@@ -35,14 +43,6 @@
     {
       "name": "🐦幸福年年",
       "url": "http://150.158.52.248/tgyg/bbm.json"
-    },
-    {
-      "name": "📦宝盒",
-      "url": "http://宝盒接口.top"
-    },
-    {
-      "name": "🎶讴歌",
-      "url": "https://play.iptv365.org/欧歌/api.json"
     },
     {
       "name": "🌹周J",
