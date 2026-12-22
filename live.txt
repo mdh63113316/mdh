@@ -1,5 +1,4 @@
-🕘️更新时间,#genre#
-2026-10-12 11:25:50,http://74.91.26.218:82/live/cctv1hd.m3u8
+
 
 📺央视频道,#genre#
 CCTV-1,http://74.91.26.218:82/live/cctv1hd.m3u8
@@ -918,23 +917,5 @@ CCTV-15,http://[2409:8087:1a01:df::4077]/ottrrs.hl.chinamobile.com/PLTV/88888888
 封神榜,https://live.metshop.top/huya/29465849
 闯关东,http://173.208.234.146/live/lbchuangguandong.m3u8
 射雕英雄传,https://live.metshop.top/huya/23824164
-少年包青天第一部,https://www.goodiptv.club/yy/1356043677
-少年包青天第一部,https://live.ottiptv.cc/yy/1356043677
-少年包青天第三部,https://live.ottiptv.cc/yy/1382736814
-少年包青天第三部,https://www.goodiptv.club/yy/1382736814
-少年包青天第三部,https://live.ottiptv.cc/yy/1382851540
-少年包青天第三部,https://www.goodiptv.club/yy/1382851540
-士兵突击,https://live.ottiptv.cc/huya/11342430
-士兵突击,https://live.ottiptv.cc/yy/1382851600
-士兵突击,https://www.goodiptv.club/yy/1382851600
-士兵突击,https://www.goodiptv.club/yy/1382851600
-士兵突击,https://www.goodiptv.club/yy/1382828766
-士兵突击,https://live.ottiptv.cc/yy/1382768483
-士兵突击,https://www.goodiptv.club/yy/22852190
-地下交通站,https://live.ottiptv.cc/yy/1382736795
-地下交通站,https://www.goodiptv.club/yy/1382736795
-地下交通站,https://live.ottiptv.cc/yy/1353428972
-地下交通站,https://www.goodiptv.club/yy/1353428972
-地下交通站,http://tv.zimtv.cn/tv/player/api/huya.php?id=11342433
-二号交通站,https://www.goodiptv.club/yy/37880083
-二号交通站,https://live.ottiptv.cc/yy/37880083
+🕘️更新时间,#genre#
+2026-10-12 11:25:50,http://74.91.26.218:82/live/cctv1hd.m3u8
