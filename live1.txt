@@ -1,4 +1,7 @@
 央视频道,#genre#
+CCTV-1,http://218.13.139.26:9901/tsfile/live/0001_1.m3u8?key=txiptv
+CCTV-1,http://219.147.245.238:25480/newlive/live/hls/1/live.m3u8
+CCTV-1,http://58.245.95.156:9003/hls/1/index.m3u8
 CCTV-1,http://www.lwfz.fun:8800/rtp/239.16.20.1:10010
 CCTV-2,http://www.lwfz.fun:8800/rtp/239.16.20.2:10020
 CCTV-3,http://www.lwfz.fun:8800/rtp/239.16.20.3:10030
@@ -6,6 +9,7 @@ CCTV-4,http://www.lwfz.fun:8800/rtp/239.16.20.4:10040
 CCTV-5,http://www.lwfz.fun:8800/rtp/239.16.20.53:10530
 CCTV-5+,http://www.lwfz.fun:8800/rtp/239.16.20.5:10050
 CCTV-6,http://www.lwfz.fun:8800/rtp/239.16.20.6:10060
+CCTV-7,http://218.13.139.26:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV-7,http://www.lwfz.fun:8800/rtp/239.16.20.51:10070
 CCTV-8,http://www.lwfz.fun:8800/rtp/239.16.20.8:10080
 CCTV-9,http://www.lwfz.fun:8800/rtp/239.16.20.9:10090
