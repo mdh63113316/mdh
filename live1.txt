@@ -31,3 +31,4 @@ CCTV-17,http://www.lwfz.fun:8800/rtp/239.16.20.7:10170
 
 电影频道,#genre#
 CHC动作电影,http://38.75.136.137:98/gslb/dsdqpub/chcdz.m3u8?auth=testpub
+CHC动作电影,http://58.245.89.143:9003/hls/32/index.m3u8
