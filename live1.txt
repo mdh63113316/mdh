@@ -19,4 +19,12 @@ CCTV-16,http://www.lwfz.fun:8800/rtp/239.16.20.3:10160
 CCTV-17,http://www.lwfz.fun:8800/rtp/239.16.20.3:10170
 
 卫视频道,#genre#
-河南卫视，http://www.lwfz.fun:8800/rtp/239.16.20.21:10210
+河南卫视,http://www.lwfz.fun:8800/rtp/239.16.20.21:10210
+
+河南频道,#genre#
+河南都市频道,http://www.lwfz.fun:8800/rtp/239.16.20.164:11640
+河南民生频道,http://www.lwfz.fun:8800/rtp/239.16.20.164:11650
+河南电视剧频道,http://www.lwfz.fun:8800/rtp/239.16.20.164:11670
+河南法治频道,http://www.lwfz.fun:8800/rtp/239.16.20.164:11660
+河南新闻频道,http://www.lwfz.fun:8800/rtp/239.16.20.164:11680
+新密综合频道,http://www.lwfz.fun:8800/rtp/239.16.20.41:10410
